@@ -1,0 +1,167 @@
+import { motion } from "framer-motion";
+import { MessageCircle, Settings, PenTool, Palette } from "lucide-react";
+
+const journeySteps = [
+  {
+    id: "engage",
+    title: "ENGAGE 問",
+    icon: MessageCircle,
+    color: "text-yellow-400",
+    bg: "bg-yellow-400/10",
+    border: "border-yellow-400/20",
+    description: "The starting point of curiosity. Students and teachers learn to ask the right questions and interact with AI tools.",
+    stories: [
+      {
+        title: "First Encounter",
+        content: "Students using AI English Platform to build vocabulary through interactive conversations.",
+        author: "Junior Form Student"
+      },
+      {
+        title: "Curiosity Sparked",
+        content: "Teachers exploring how AI can assist in lesson planning and administrative tasks.",
+        author: "New Teacher"
+      }
+    ]
+  },
+  {
+    id: "manage",
+    title: "MANAGE 管",
+    icon: Settings,
+    color: "text-cyan-400",
+    bg: "bg-cyan-400/10",
+    border: "border-cyan-400/20",
+    description: "Learning to control and direct AI. Understanding the capabilities and limitations, and managing AI workflows.",
+    stories: [
+      {
+        title: "Workflow Optimization",
+        content: "Admin staff using eClass PIA to streamline school operations and data management.",
+        author: "Admin Team"
+      },
+      {
+        title: "Safe Exploration",
+        content: "Using Pave Core on-premise solutions to ensure data privacy while learning.",
+        author: "IT Coordinator"
+      }
+    ]
+  },
+  {
+    id: "create",
+    title: "CREATE 用",
+    icon: PenTool,
+    color: "text-pink-400",
+    bg: "bg-pink-400/10",
+    border: "border-pink-400/20",
+    description: "Moving from passive consumption to active creation. Using AI as a tool to build, write, and generate content.",
+    stories: [
+      {
+        title: "Visual Storytelling",
+        content: "Students using LexStory to create compelling visual narratives and media projects.",
+        author: "Media Class"
+      },
+      {
+        title: "Resource Generation",
+        content: "Teachers creating customized learning materials and assessments using Kuse.ai.",
+        author: "Subject Panel Head"
+      }
+    ]
+  },
+  {
+    id: "design",
+    title: "DESIGN 造",
+    icon: Palette,
+    color: "text-purple-400",
+    bg: "bg-purple-400/10",
+    border: "border-purple-400/20",
+    description: "The pinnacle of the journey. Designing new solutions, systems, and experiences with AI as a co-pilot.",
+    stories: [
+      {
+        title: "App Development",
+        content: "Advanced students building real-world applications using Pave Vibestudio.",
+        author: "Computer Science Club"
+      },
+      {
+        title: "Experience Design",
+        content: "Teachers designing personalized learning pathways and persona experiences with Estha.ai.",
+        author: "Curriculum Developer"
+      }
+    ]
+  }
+];
+
+export default function GrowthJourney() {
+  return (
+    <div className="min-h-screen pt-20 pb-20">
+      <div className="container">
+        <div className="text-center mb-20 space-y-4">
+          <h1 className="text-4xl md:text-6xl font-display font-bold glow-text">
+            The Ai-ECMD Growth Journey
+          </h1>
+          <p className="text-xl text-muted-foreground">
+            A step-by-step evolution from basic engagement to creative design.
+          </p>
+        </div>
+
+        <div className="relative">
+          {/* Connecting Line */}
+          <div className="absolute left-8 md:left-1/2 top-0 bottom-0 w-1 bg-gradient-to-b from-yellow-400 via-cyan-400 to-purple-500 opacity-30 hidden md:block" />
+
+          <div className="space-y-24">
+            {journeySteps.map((step, index) => {
+              const isEven = index % 2 === 0;
+              return (
+                <motion.div
+                  key={step.id}
+                  initial={{ opacity: 0, y: 50 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, margin: "-100px" }}
+                  className={`flex flex-col md:flex-row gap-8 items-center ${
+                    isEven ? "md:flex-row" : "md:flex-row-reverse"
+                  }`}
+                >
+                  {/* Content Side */}
+                  <div className={`flex-1 ${isEven ? "md:text-right" : "md:text-left"}`}>
+                    <div className={`inline-flex items-center gap-3 mb-4 ${isEven ? "md:flex-row-reverse" : "md:flex-row"}`}>
+                      <div className={`p-3 rounded-xl ${step.bg} ${step.color}`}>
+                        <step.icon className="h-8 w-8" />
+                      </div>
+                      <h2 className={`text-4xl font-display font-bold ${step.color}`}>
+                        {step.title}
+                      </h2>
+                    </div>
+                    <p className="text-lg text-muted-foreground mb-6">
+                      {step.description}
+                    </p>
+                    
+                    {/* Stories */}
+                    <div className={`grid gap-4 ${isEven ? "justify-items-end" : "justify-items-start"}`}>
+                      {step.stories.map((story, i) => (
+                        <div 
+                          key={i}
+                          className={`glass-card p-4 rounded-lg border-l-4 max-w-md text-left
+                            ${step.border.replace('border', 'border-l')}
+                          `}
+                        >
+                          <h4 className="font-bold text-white mb-1">{story.title}</h4>
+                          <p className="text-sm text-muted-foreground mb-2">{story.content}</p>
+                          <span className="text-xs font-mono text-white/50">- {story.author}</span>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+
+                  {/* Center Marker (Desktop only) */}
+                  <div className="relative hidden md:flex items-center justify-center w-16">
+                    <div className={`h-8 w-8 rounded-full border-4 bg-background z-10 ${step.border.replace('border', 'border-')}`} />
+                  </div>
+
+                  {/* Empty Side for Balance */}
+                  <div className="flex-1 hidden md:block" />
+                </motion.div>
+              );
+            })}
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}

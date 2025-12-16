@@ -1,7 +1,7 @@
 import { Toaster } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import NotFound from "@/pages/NotFound";
-import { Route, Switch } from "wouter";
+import { Route, Switch, useLocation } from "wouter";
 import ErrorBoundary from "./components/ErrorBoundary";
 import { ThemeProvider } from "./contexts/ThemeContext";
 import Layout from "./components/Layout";
@@ -9,8 +9,31 @@ import Home from "./pages/Home";
 import Blueprint from "./pages/Blueprint";
 import GrowthJourney from "./pages/GrowthJourney";
 import About from "./pages/About";
+import { useEffect } from "react";
 
 function Router() {
+  const [location] = useLocation();
+
+  useEffect(() => {
+    const baseTitle = "UCC AI Ecosystem Blueprint - From Regulation to Creation";
+    switch (location) {
+      case "/":
+        document.title = baseTitle;
+        break;
+      case "/blueprint":
+        document.title = "Interactive Blueprint | " + baseTitle;
+        break;
+      case "/growth-journey":
+        document.title = "Growth Journey | " + baseTitle;
+        break;
+      case "/about":
+        document.title = "About Us | " + baseTitle;
+        break;
+      default:
+        document.title = baseTitle;
+    }
+  }, [location]);
+
   return (
     <Layout>
       <Switch>

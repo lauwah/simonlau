@@ -4,17 +4,22 @@ import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/comp
 
 // Gantt Chart Data
 const timelineData = [
-  { name: "Estha.ai", start: "2025-04-01", end: "2026-01-31", category: "Teacher", status: "Live" },
-  { name: "AI English Platform", start: "2025-07-01", end: "2026-01-31", category: "Student", status: "Live" },
-  { name: "Kuse.ai", start: "2025-09-01", end: "2026-01-31", category: "Teacher", status: "Live" },
-  { name: "Exampedite", start: "2025-10-01", end: "2026-01-31", category: "Teacher", status: "Upcoming" },
-  { name: "LexStory", start: "2025-11-01", end: "2026-01-31", category: "Student", status: "Upcoming" },
-  { name: "eClass PIA", start: "2025-01-01", end: "2026-01-31", category: "Infrastructure", status: "Live" },
-  { name: "Pave Core", start: "2026-01-01", end: "2026-01-31", category: "Student", status: "Upcoming" },
-  { name: "Pave Vibestudio", start: "2026-01-01", end: "2026-01-31", category: "Student", status: "Upcoming" },
-  { name: "Gemini Enterprise", start: "2026-01-01", end: "2026-01-31", category: "Teacher", status: "Upcoming" },
-  { name: "On-premise LLM", start: "2026-01-01", end: "2026-01-31", category: "Infrastructure", status: "Upcoming" },
-];
+  // 2025 Q1
+  { name: "eClass PIA", start: "2025-01-01", end: "2026-01-31", category: "Infrastructure", status: "Live", stage: "Manage" },
+  // 2025 Q2
+  { name: "Estha.ai", start: "2025-04-01", end: "2026-01-31", category: "Teacher", status: "Live", stage: "Design" },
+  // 2025 Q3
+  { name: "AI English Platform", start: "2025-07-01", end: "2026-01-31", category: "Student", status: "Live", stage: "Engage" },
+  { name: "Kuse.ai", start: "2025-09-01", end: "2026-01-31", category: "Teacher", status: "Live", stage: "Create" },
+  // 2025 Q4
+  { name: "Exampedite", start: "2025-10-01", end: "2026-01-31", category: "Teacher", status: "Upcoming", stage: "Create" },
+  { name: "LexStory", start: "2025-11-01", end: "2026-01-31", category: "Student", status: "Upcoming", stage: "Create" },
+  // 2026 Q1
+  { name: "Pave Core", start: "2026-01-01", end: "2026-01-31", category: "Student", status: "Upcoming", stage: "Engage" },
+  { name: "Pave Vibestudio", start: "2026-01-01", end: "2026-01-31", category: "Student", status: "Upcoming", stage: "Design" },
+  { name: "Gemini Enterprise", start: "2026-01-01", end: "2026-01-31", category: "Teacher", status: "Upcoming", stage: "Design" },
+  { name: "On-premise LLM", start: "2026-01-01", end: "2026-01-31", category: "Infrastructure", status: "Upcoming", stage: "Manage" },
+].sort((a, b) => new Date(a.start).getTime() - new Date(b.start).getTime());
 
 const journeySteps = [
   {
@@ -171,7 +176,17 @@ export default function GrowthJourney() {
                           item.category === 'Student' ? 'bg-orange-400' : 
                           item.category === 'Teacher' ? 'bg-purple-400' : 'bg-blue-400'
                         }`} />
-                        {item.name}
+                        <div className="flex flex-col">
+                          <span>{item.name}</span>
+                          <span className={`text-[10px] uppercase tracking-wider font-bold ${
+                            item.stage === 'Engage' ? 'text-yellow-400' :
+                            item.stage === 'Create' ? 'text-pink-400' :
+                            item.stage === 'Manage' ? 'text-cyan-400' :
+                            'text-purple-400'
+                          }`}>
+                            {item.stage}
+                          </span>
+                        </div>
                       </div>
                       <div className="flex-1 relative h-8 bg-white/5 rounded-full overflow-hidden">
                         {/* Progress Bar */}
@@ -194,8 +209,25 @@ export default function GrowthJourney() {
                               </motion.div>
                             </TooltipTrigger>
                             <TooltipContent>
-                              <p>{item.name}</p>
-                              <p className="text-xs text-muted-foreground">Launch: {item.start}</p>
+                              <p className="font-bold">{item.name}</p>
+                              <div className="flex items-center gap-2 mt-1">
+                                <span className={`text-[10px] px-1.5 py-0.5 rounded border ${
+                                  item.category === 'Student' ? 'border-orange-500/30 text-orange-300 bg-orange-500/10' : 
+                                  item.category === 'Teacher' ? 'border-purple-500/30 text-purple-300 bg-purple-500/10' : 
+                                  'border-blue-500/30 text-blue-300 bg-blue-500/10'
+                                }`}>
+                                  {item.category}
+                                </span>
+                                <span className={`text-[10px] px-1.5 py-0.5 rounded border ${
+                                  item.stage === 'Engage' ? 'border-yellow-500/30 text-yellow-300 bg-yellow-500/10' :
+                                  item.stage === 'Create' ? 'border-pink-500/30 text-pink-300 bg-pink-500/10' :
+                                  item.stage === 'Manage' ? 'border-cyan-500/30 text-cyan-300 bg-cyan-500/10' :
+                                  'border-purple-500/30 text-purple-300 bg-purple-500/10'
+                                }`}>
+                                  {item.stage}
+                                </span>
+                              </div>
+                              <p className="text-xs text-muted-foreground mt-1">Launch: {item.start}</p>
                             </TooltipContent>
                           </Tooltip>
                         </TooltipProvider>

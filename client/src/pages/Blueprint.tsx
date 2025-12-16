@@ -87,6 +87,15 @@ export default function Blueprint() {
           </p>
         </div>
 
+        {/* Original Blueprint Image */}
+        <div className="mb-16 rounded-2xl overflow-hidden border border-white/10 shadow-2xl">
+          <img 
+            src="/images/blueprint-original.png" 
+            alt="UCC AI Ecosystem Blueprint Original" 
+            className="w-full h-auto"
+          />
+        </div>
+
         {/* Interactive Blueprint Visualization */}
         <div className="grid lg:grid-cols-2 gap-12 items-start">
           

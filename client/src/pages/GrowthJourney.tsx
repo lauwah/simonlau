@@ -24,27 +24,6 @@ const journeySteps = [
     ]
   },
   {
-    id: "manage",
-    title: "MANAGE 管",
-    icon: Settings,
-    color: "text-cyan-400",
-    bg: "bg-cyan-400/10",
-    border: "border-cyan-400/20",
-    description: "Learning to control and direct AI. Understanding the capabilities and limitations, and managing AI workflows.",
-    stories: [
-      {
-        title: "Workflow Optimization",
-        content: "Admin staff using eClass PIA to streamline school operations and data management.",
-        author: "Admin Team"
-      },
-      {
-        title: "Safe Exploration",
-        content: "Using Pave Core on-premise solutions to ensure data privacy while learning.",
-        author: "IT Coordinator"
-      }
-    ]
-  },
-  {
     id: "create",
     title: "CREATE 用",
     icon: PenTool,
@@ -62,6 +41,27 @@ const journeySteps = [
         title: "Resource Generation",
         content: "Teachers creating customized learning materials and assessments using Kuse.ai.",
         author: "Subject Panel Head"
+      }
+    ]
+  },
+  {
+    id: "manage",
+    title: "MANAGE 管",
+    icon: Settings,
+    color: "text-cyan-400",
+    bg: "bg-cyan-400/10",
+    border: "border-cyan-400/20",
+    description: "Learning to control and direct AI. Understanding the capabilities and limitations, and managing AI workflows.",
+    stories: [
+      {
+        title: "Workflow Optimization",
+        content: "Admin staff using eClass PIA to streamline school operations and data management.",
+        author: "Admin Team"
+      },
+      {
+        title: "Safe Exploration",
+        content: "Using Pave Core on-premise solutions to ensure data privacy while learning.",
+        author: "IT Coordinator"
       }
     ]
   },
@@ -92,7 +92,7 @@ export default function GrowthJourney() {
   return (
     <div className="min-h-screen pt-20 pb-20">
       <div className="container">
-        <div className="text-center mb-20 space-y-4">
+        <div className="text-center mb-16 space-y-4">
           <h1 className="text-4xl md:text-6xl font-display font-bold glow-text">
             The Ai-ECMD Growth Journey
           </h1>
@@ -101,9 +101,18 @@ export default function GrowthJourney() {
           </p>
         </div>
 
+        {/* Original Growth Journey Image */}
+        <div className="mb-24 rounded-2xl overflow-hidden border border-white/10 shadow-2xl max-w-5xl mx-auto">
+          <img 
+            src="/images/growth-journey-original.png" 
+            alt="Ai-ECMD Growth Journey Original" 
+            className="w-full h-auto"
+          />
+        </div>
+
         <div className="relative">
           {/* Connecting Line */}
-          <div className="absolute left-8 md:left-1/2 top-0 bottom-0 w-1 bg-gradient-to-b from-yellow-400 via-cyan-400 to-purple-500 opacity-30 hidden md:block" />
+          <div className="absolute left-8 md:left-1/2 top-0 bottom-0 w-1 bg-gradient-to-b from-yellow-400 via-pink-400 to-purple-500 opacity-30 hidden md:block" />
 
           <div className="space-y-24">
             {journeySteps.map((step, index) => {

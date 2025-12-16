@@ -57,7 +57,7 @@ export default function Home() {
             </Link>
             <Link href="/growth-journey">
               <Button size="lg" variant="outline" className="text-lg px-8 py-6 border-white/20 hover:bg-white/10 backdrop-blur-sm">
-                View Growth Journey
+                View ECMD Journey
               </Button>
             </Link>
           </motion.div>

@@ -57,17 +57,7 @@ export default function Home() {
             </Link>
           </motion.div>
 
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.4 }}
-            className="pt-4"
-          >
-            <a href="https://ai-lauwah.base44.app/" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-primary hover:text-primary/80 transition-colors border-b border-primary/30 hover:border-primary pb-1">
-              <Sparkles className="h-4 w-4" />
-              <span>UCC Principal LAU</span>
-            </a>
-          </motion.div>
+
         </div>
       </section>
 

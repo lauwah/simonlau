@@ -232,9 +232,15 @@ export default function InteractiveBlueprint() {
               whileHover={{ scale: 1.02 }}
               whileTap={{ scale: 0.98 }}
             >
-              {/* Pulse Effect */}
-              <span className="absolute inset-0 rounded-lg bg-white/0 group-hover:bg-white/10 border-2 border-transparent group-hover:border-white/50 transition-all duration-300 shadow-[0_0_15px_rgba(255,255,255,0)] group-hover:shadow-[0_0_20px_rgba(255,255,255,0.3)]" />
+              {/* Pulse Effect - Always visible but subtle, stronger on hover */}
+              <span className="absolute inset-0 rounded-lg bg-white/5 border-2 border-white/20 group-hover:bg-white/15 group-hover:border-white/60 transition-all duration-300 shadow-[0_0_10px_rgba(255,255,255,0.1)] group-hover:shadow-[0_0_25px_rgba(255,255,255,0.4)]" />
               
+              {/* Center Pulse Marker */}
+              <span className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 flex h-6 w-6">
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75"></span>
+                <span className="relative inline-flex rounded-full h-6 w-6 bg-primary/80 border-2 border-white"></span>
+              </span>
+
               {/* Label (Visible on Hover) */}
               <div className="absolute -top-8 left-1/2 -translate-x-1/2 opacity-0 group-hover:opacity-100 transition-opacity duration-200 pointer-events-none whitespace-nowrap z-10">
                 <Badge variant="secondary" className="bg-black/80 text-white border-white/20 backdrop-blur-md">

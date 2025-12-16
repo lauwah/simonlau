@@ -15,3 +15,5 @@
 - [x] Add "Learn More" button linking to Growth Journey page in AI-ECMD section
 
 - [x] Update Blueprint page with new UCC AI Blueprint image
+
+- [x] Change ECMD layout from linear to 2x2 grid (EC on top, MD on bottom)

@@ -5,3 +5,8 @@
 - [x] Update Create stage to include eClass PIA as a key tool for teachers
 
 - [x] Remove the 7 Gen feature cards, keep only Teaching Creativity and Admin Efficiency boxes
+
+- [x] Redesign About page with three core concepts
+- [x] Add eClass PIA for eAdmin and eLearning section
+- [x] Add Bring Your Own AI Device vision (Pave@MacStudio, Estha@Mac)
+- [x] Add AI-ECMD Journey concept explanation

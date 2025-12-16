@@ -1,57 +1,252 @@
 import { motion } from "framer-motion";
+import { MessageCircle, PenTool, Settings, Palette, ArrowRight, Cpu, Database, Smartphone } from "lucide-react";
+
+// AI-ECMD Journey Steps
+const ecmdJourney = [
+  {
+    id: "engage",
+    letter: "E",
+    title: "ENGAGE 問",
+    description: "Learn to ask the right questions and interact with AI tools",
+    color: "text-yellow-400",
+    bg: "bg-yellow-400/10",
+    border: "border-yellow-400/30",
+    icon: MessageCircle
+  },
+  {
+    id: "create",
+    letter: "C",
+    title: "CREATE 用",
+    description: "Use AI as a tool to build, write, and generate content",
+    color: "text-pink-400",
+    bg: "bg-pink-400/10",
+    border: "border-pink-400/30",
+    icon: PenTool
+  },
+  {
+    id: "manage",
+    letter: "M",
+    title: "MANAGE 管",
+    description: "Direct and monitor AI applications responsibly",
+    color: "text-cyan-400",
+    bg: "bg-cyan-400/10",
+    border: "border-cyan-400/30",
+    icon: Settings
+  },
+  {
+    id: "design",
+    letter: "D",
+    title: "DESIGN 造",
+    description: "Design new solutions with AI as a co-pilot",
+    color: "text-purple-400",
+    bg: "bg-purple-400/10",
+    border: "border-purple-400/30",
+    icon: Palette
+  }
+];
 
 export default function About() {
   return (
     <div className="min-h-screen pt-20 pb-20">
-      <div className="container max-w-4xl">
+      <div className="container max-w-5xl">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          className="space-y-12"
+          className="space-y-16"
         >
+          {/* Header */}
           <div className="text-center space-y-6">
             <h1 className="text-4xl md:text-6xl font-display font-bold glow-text">
               About the Blueprint
             </h1>
-            <p className="text-xl text-muted-foreground leading-relaxed">
+            <p className="text-xl text-muted-foreground leading-relaxed max-w-3xl mx-auto">
               The UCC AI Ecosystem Blueprint represents our strategic vision for integrating Artificial Intelligence into the fabric of our educational environment.
             </p>
           </div>
 
-          <div className="glass-card p-8 md:p-12 rounded-3xl space-y-8">
-            <section>
-              <h2 className="text-2xl font-display font-bold mb-4 text-primary">Our Vision</h2>
-              <p className="text-muted-foreground leading-relaxed">
-                We envision a future where AI is not just a tool, but a partner in learning and creation. Our goal is to transition from a regulation-focused approach to one that fosters creativity, innovation, and ethical usage. By empowering both students and teachers, we aim to build a community of creators who can leverage AI to solve real-world problems.
-              </p>
-            </section>
-
-            <section>
-              <h2 className="text-2xl font-display font-bold mb-4 text-secondary">Strategic Pillars</h2>
-              <div className="grid md:grid-cols-2 gap-6">
-                <div className="p-6 rounded-xl bg-white/5 border border-white/10">
-                  <h3 className="text-xl font-bold mb-2 text-cyan-400">Student Pillar</h3>
-                  <p className="text-sm text-muted-foreground">
-                    Guiding students from being passive users to active creators. The journey starts with foundational literacy and progresses to advanced application design, ensuring every student finds their path in the AI era.
-                  </p>
-                </div>
-                <div className="p-6 rounded-xl bg-white/5 border border-white/10">
-                  <h3 className="text-xl font-bold mb-2 text-purple-400">Teacher Pillar</h3>
-                  <p className="text-sm text-muted-foreground">
-                    Empowering educators to move from efficiency-focused tasks to high-level experience design. We provide the tools and autonomy for teachers to innovate in their curriculum and research.
-                  </p>
-                </div>
-              </div>
-            </section>
-
-            <section>
-              <h2 className="text-2xl font-display font-bold mb-4 text-accent">Infrastructure</h2>
-              <p className="text-muted-foreground leading-relaxed">
-                Built on a foundation of security and privacy. Our on-premise LLM stack and secure sandboxes ensure that innovation happens in a safe environment. We prioritize data protection while providing access to cutting-edge enterprise tools.
-              </p>
-            </section>
+          {/* Vision Section */}
+          <div className="glass-card p-8 md:p-12 rounded-3xl">
+            <h2 className="text-2xl font-display font-bold mb-4 text-primary">Our Vision</h2>
+            <p className="text-muted-foreground leading-relaxed text-lg">
+              We envision a future where AI is not just a tool, but a partner in learning and creation. Our goal is to transition <strong className="text-white">from Regulation to Creation</strong>. By empowering both students and teachers, we aim to build a community of creators who can leverage AI to solve real-world problems.
+            </p>
           </div>
 
+          {/* Two Pillars */}
+          <div>
+            <h2 className="text-2xl font-display font-bold mb-8 text-center">Strategic Pillars</h2>
+            <div className="grid md:grid-cols-2 gap-8">
+              <motion.div 
+                whileHover={{ y: -5 }}
+                className="glass-card p-8 rounded-2xl border-l-4 border-l-cyan-500"
+              >
+                <h3 className="text-2xl font-bold mb-3 text-cyan-400">Student Pillar</h3>
+                <p className="text-sm text-cyan-200/70 mb-4">From User to Creator</p>
+                <p className="text-muted-foreground">
+                  Guiding students from being passive users to active creators. The journey starts with foundational literacy and progresses to advanced application design, ensuring every student finds their path in the AI era.
+                </p>
+              </motion.div>
+              <motion.div 
+                whileHover={{ y: -5 }}
+                className="glass-card p-8 rounded-2xl border-l-4 border-l-purple-500"
+              >
+                <h3 className="text-2xl font-bold mb-3 text-purple-400">Teacher Pillar</h3>
+                <p className="text-sm text-purple-200/70 mb-4">From Efficiency to Design</p>
+                <p className="text-muted-foreground">
+                  Empowering educators to move from efficiency-focused tasks to high-level experience design. We provide the tools and autonomy for teachers to innovate in their curriculum and research.
+                </p>
+              </motion.div>
+            </div>
+          </div>
+
+          {/* Infrastructure */}
+          <div className="glass-card p-8 md:p-12 rounded-3xl">
+            <h2 className="text-2xl font-display font-bold mb-4 text-accent">Infrastructure</h2>
+            <p className="text-muted-foreground leading-relaxed text-lg">
+              Built on a foundation of security and privacy. Our on-premise LLM stack and secure sandboxes ensure that innovation happens in a safe environment. We prioritize data protection while providing access to cutting-edge enterprise tools.
+            </p>
+          </div>
+
+          {/* AI-ECMD Journey Section */}
+          <div className="space-y-8">
+            <div className="text-center">
+              <span className="inline-block px-4 py-1.5 rounded-full border border-primary/30 bg-primary/10 text-primary text-sm font-medium mb-4">
+                Growth Framework
+              </span>
+              <h2 className="text-3xl md:text-4xl font-display font-bold mb-4">
+                AI-ECMD Journey
+              </h2>
+              <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
+                A structured pathway for developing AI literacy and capability, from initial engagement to advanced design.
+              </p>
+            </div>
+
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+              {ecmdJourney.map((step, index) => (
+                <motion.div
+                  key={step.id}
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  transition={{ delay: index * 0.1 }}
+                  className={`glass-card p-6 rounded-2xl ${step.border} border text-center relative overflow-hidden group`}
+                >
+                  <div className={`absolute inset-0 ${step.bg} opacity-0 group-hover:opacity-100 transition-opacity`} />
+                  <div className="relative z-10">
+                    <span className={`text-5xl font-display font-bold ${step.color} block mb-2`}>{step.letter}</span>
+                    <h3 className="font-bold mb-2">{step.title}</h3>
+                    <p className="text-xs text-muted-foreground">{step.description}</p>
+                  </div>
+                  {index < ecmdJourney.length - 1 && (
+                    <ArrowRight className="hidden md:block absolute -right-3 top-1/2 -translate-y-1/2 w-6 h-6 text-white/30 z-20" />
+                  )}
+                </motion.div>
+              ))}
+            </div>
+          </div>
+
+          {/* Three Core Concepts */}
+          <div className="space-y-8">
+            <div className="text-center">
+              <span className="inline-block px-4 py-1.5 rounded-full border border-green-500/30 bg-green-500/10 text-green-400 text-sm font-medium mb-4">
+                Key Innovations
+              </span>
+              <h2 className="text-3xl md:text-4xl font-display font-bold mb-4">
+                Core Concepts
+              </h2>
+              <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
+                Three foundational concepts that drive our AI ecosystem forward.
+              </p>
+            </div>
+
+            {/* Concept 1: eClass PIA */}
+            <motion.div 
+              whileHover={{ y: -5 }}
+              className="glass-panel p-8 md:p-10 rounded-3xl border border-green-500/30 bg-green-950/10 relative overflow-hidden"
+            >
+              <div className="absolute top-0 right-0 w-48 h-48 bg-green-500/10 rounded-full blur-3xl" />
+              <div className="relative z-10 flex flex-col md:flex-row gap-8 items-start">
+                <div className="flex-shrink-0">
+                  <div className="w-16 h-16 rounded-2xl bg-green-500/20 flex items-center justify-center">
+                    <Database className="w-8 h-8 text-green-400" />
+                  </div>
+                </div>
+                <div className="flex-1">
+                  <h3 className="text-2xl font-bold text-green-400 mb-2">eClass PIA for eAdmin & eLearning</h3>
+                  <p className="text-sm text-green-200/70 mb-4">Comprehensive AI Platform • Unlimited Possibilities</p>
+                  <p className="text-muted-foreground leading-relaxed">
+                    AI integrated into a comprehensive platform that houses all student data. With eClass PIA, AI can develop <strong className="text-white">unlimited possibilities</strong> - from personalized learning paths to intelligent administrative workflows. The combination of eAdmin and eLearning creates a unified ecosystem where AI enhances every aspect of school life.
+                  </p>
+                  <div className="mt-4 flex flex-wrap gap-2">
+                    {["Student Data", "Personalized Learning", "Smart Admin", "Gen Tools"].map((tag) => (
+                      <span key={tag} className="px-3 py-1 text-xs rounded-full bg-green-500/20 text-green-300 border border-green-500/30">
+                        {tag}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            </motion.div>
+
+            {/* Concept 2: Bring Your Own AI Device */}
+            <motion.div 
+              whileHover={{ y: -5 }}
+              className="glass-panel p-8 md:p-10 rounded-3xl border border-cyan-500/30 bg-cyan-950/10 relative overflow-hidden"
+            >
+              <div className="absolute top-0 right-0 w-48 h-48 bg-cyan-500/10 rounded-full blur-3xl" />
+              <div className="relative z-10 flex flex-col md:flex-row gap-8 items-start">
+                <div className="flex-shrink-0">
+                  <div className="w-16 h-16 rounded-2xl bg-cyan-500/20 flex items-center justify-center">
+                    <Cpu className="w-8 h-8 text-cyan-400" />
+                  </div>
+                </div>
+                <div className="flex-1">
+                  <h3 className="text-2xl font-bold text-cyan-400 mb-2">Bring Your Own AI Device</h3>
+                  <p className="text-sm text-cyan-200/70 mb-4">Pave@MacStudio • Estha@Mac • Future of Personal AI</p>
+                  <p className="text-muted-foreground leading-relaxed">
+                    We are pioneering the concept of <strong className="text-white">Bring Your Own AI Device</strong>. With Pave running on Mac Studio and Estha.ai on Mac, we demonstrate that powerful AI experiences can be delivered through personal, on-premise devices. This approach ensures privacy, reduces latency, and empowers users to have their own AI companion.
+                  </p>
+                  <div className="mt-4 flex flex-wrap gap-2">
+                    {["On-premise AI", "Privacy First", "Personal AI", "Mac Studio"].map((tag) => (
+                      <span key={tag} className="px-3 py-1 text-xs rounded-full bg-cyan-500/20 text-cyan-300 border border-cyan-500/30">
+                        {tag}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            </motion.div>
+
+            {/* Concept 3: AI-ECMD Framework */}
+            <motion.div 
+              whileHover={{ y: -5 }}
+              className="glass-panel p-8 md:p-10 rounded-3xl border border-purple-500/30 bg-purple-950/10 relative overflow-hidden"
+            >
+              <div className="absolute top-0 right-0 w-48 h-48 bg-purple-500/10 rounded-full blur-3xl" />
+              <div className="relative z-10 flex flex-col md:flex-row gap-8 items-start">
+                <div className="flex-shrink-0">
+                  <div className="w-16 h-16 rounded-2xl bg-purple-500/20 flex items-center justify-center">
+                    <Smartphone className="w-8 h-8 text-purple-400" />
+                  </div>
+                </div>
+                <div className="flex-1">
+                  <h3 className="text-2xl font-bold text-purple-400 mb-2">AI-ECMD Journey Framework</h3>
+                  <p className="text-sm text-purple-200/70 mb-4">Engage • Create • Manage • Design</p>
+                  <p className="text-muted-foreground leading-relaxed">
+                    Our AI-ECMD framework provides a clear progression path for AI literacy. Starting with <strong className="text-white">Engage</strong> (learning to interact), moving to <strong className="text-white">Create</strong> (using AI to build), then <strong className="text-white">Manage</strong> (directing AI responsibly), and finally <strong className="text-white">Design</strong> (creating new AI experiences). This journey ensures everyone can find their place in the AI era.
+                  </p>
+                  <div className="mt-4 flex flex-wrap gap-2">
+                    {["問 Engage", "用 Create", "管 Manage", "造 Design"].map((tag) => (
+                      <span key={tag} className="px-3 py-1 text-xs rounded-full bg-purple-500/20 text-purple-300 border border-purple-500/30">
+                        {tag}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            </motion.div>
+          </div>
+
+          {/* Footer */}
           <div className="text-center pt-8">
             <p className="text-sm text-muted-foreground">
               Designed for UCC • 2025

@@ -380,8 +380,8 @@ export default function InteractiveBlueprint() {
                   <motion.circle
                     r="4"
                     fill="white"
-                    initial={{ offsetDistance: "0%" }}
-                    animate={{ offsetDistance: "100%" }}
+                    initial={{ offsetDistance: "0%" } as any}
+                    animate={{ offsetDistance: "100%" } as any}
                     transition={{ 
                       duration: 1.5, 
                       repeat: Infinity, 

@@ -33,9 +33,9 @@ export default function Footer() {
         <div>
           <h4 className="font-medium mb-4">Contact</h4>
           <ul className="space-y-2 text-sm text-muted-foreground">
-            <li>info@ucc.edu.hk</li>
-            <li>+852 1234 5678</li>
-            <li>Hong Kong</li>
+            <li>ai@ucc.edu.hk</li>
+            <li>WA +85296787012</li>
+            <li>FB/IG@ucc1974</li>
           </ul>
         </div>
       </div>

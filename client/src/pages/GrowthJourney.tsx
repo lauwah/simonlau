@@ -10,6 +10,7 @@ const journeySteps = [
     bg: "bg-yellow-400/10",
     border: "border-yellow-400/20",
     description: "The starting point of curiosity. Students and teachers learn to ask the right questions and interact with AI tools.",
+    tools: ["AI English Platform", "Pave Core", "Exampedite"],
     stories: [
       {
         title: "First Encounter",
@@ -31,6 +32,7 @@ const journeySteps = [
     bg: "bg-pink-400/10",
     border: "border-pink-400/20",
     description: "Moving from passive consumption to active creation. Using AI as a tool to build, write, and generate content.",
+    tools: ["LexStory", "Kuse.ai", "Exampedite"],
     stories: [
       {
         title: "Visual Storytelling",
@@ -51,7 +53,8 @@ const journeySteps = [
     color: "text-cyan-400",
     bg: "bg-cyan-400/10",
     border: "border-cyan-400/20",
-    description: "Learning to control and direct AI. Understanding the capabilities and limitations, and managing AI workflows.",
+    description: "Role of a Coach: Directing and Monitoring AI applications. Users learn to guide AI output and oversee its usage responsibly.",
+    tools: ["eClass PIA", "Kuse.ai", "Pave Core"],
     stories: [
       {
         title: "Workflow Optimization",
@@ -73,6 +76,7 @@ const journeySteps = [
     bg: "bg-purple-400/10",
     border: "border-purple-400/20",
     description: "The pinnacle of the journey. Designing new solutions, systems, and experiences with AI as a co-pilot.",
+    tools: ["Pave Vibestudio", "Estha.ai", "Google Gemini Enterprise"],
     stories: [
       {
         title: "App Development",
@@ -146,9 +150,21 @@ export default function GrowthJourney() {
                         {step.title}
                       </h2>
                     </div>
-                    <p className="text-lg text-muted-foreground mb-6">
+                    <p className="text-lg text-muted-foreground mb-4">
                       {step.description}
                     </p>
+
+                    {/* Related Tools Tags */}
+                    <div className={`flex flex-wrap gap-2 mb-6 ${isEven ? "md:justify-end" : "md:justify-start"}`}>
+                      {step.tools?.map((tool) => (
+                        <span 
+                          key={tool} 
+                          className={`px-2 py-1 rounded text-xs font-medium border ${step.border} ${step.color} bg-black/20`}
+                        >
+                          {tool}
+                        </span>
+                      ))}
+                    </div>
                     
                     {/* Stories */}
                     <div className={`grid gap-4 ${isEven ? "justify-items-end" : "justify-items-start"}`}>

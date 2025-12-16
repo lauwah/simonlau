@@ -71,6 +71,72 @@ export default function Home() {
         </div>
       </section>
 
+      {/* Core Philosophy Section */}
+      <section className="py-24 relative bg-black/20">
+        <div className="container">
+          <div className="text-center mb-16">
+            <h2 className="text-3xl md:text-5xl font-display font-bold mb-6">Why This Blueprint?</h2>
+            <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
+              Beyond just using tools, we are redefining the relationship between humans and AI.
+            </p>
+          </div>
+
+          <div className="grid md:grid-cols-2 gap-12 items-center">
+            {/* Philosophy 1: From User to Creator */}
+            <motion.div 
+              initial={{ opacity: 0, x: -50 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.6 }}
+              className="glass-card p-10 rounded-3xl border-l-4 border-l-purple-500 relative overflow-hidden group"
+            >
+              <div className="absolute top-0 right-0 p-8 opacity-10 group-hover:opacity-20 transition-opacity">
+                <Sparkles className="w-32 h-32" />
+              </div>
+              <div className="relative z-10">
+                <h3 className="text-3xl font-display font-bold mb-4 text-white">
+                  <span className="text-purple-400">1.</span> Design & Create
+                </h3>
+                <p className="text-lg text-slate-300 leading-relaxed mb-6">
+                  It's not just about using AI. The ultimate goal is to empower teachers and students to <strong className="text-white">Design and Create AI experiences</strong>.
+                </p>
+                <div className="flex items-center gap-3 text-sm font-mono text-purple-300/80">
+                  <span>CONSUMER</span>
+                  <div className="h-px w-12 bg-purple-500/50" />
+                  <span className="text-purple-300 font-bold">CREATOR</span>
+                </div>
+              </div>
+            </motion.div>
+
+            {/* Philosophy 2: Human-AI Collaboration */}
+            <motion.div 
+              initial={{ opacity: 0, x: 50 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.6, delay: 0.2 }}
+              className="glass-card p-10 rounded-3xl border-l-4 border-l-cyan-500 relative overflow-hidden group"
+            >
+              <div className="absolute top-0 right-0 p-8 opacity-10 group-hover:opacity-20 transition-opacity">
+                <Layers className="w-32 h-32" />
+              </div>
+              <div className="relative z-10">
+                <h3 className="text-3xl font-display font-bold mb-4 text-white">
+                  <span className="text-cyan-400">2.</span> Human-AI Collaboration
+                </h3>
+                <p className="text-lg text-slate-300 leading-relaxed mb-6">
+                  Simply put, it's about <strong className="text-white">Human-AI Collaboration</strong> to solve real-life problems.
+                </p>
+                <div className="flex items-center gap-3 text-sm font-mono text-cyan-300/80">
+                  <span>PROBLEM</span>
+                  <div className="h-px w-12 bg-cyan-500/50" />
+                  <span className="text-cyan-300 font-bold">SOLUTION</span>
+                </div>
+              </div>
+            </motion.div>
+          </div>
+        </div>
+      </section>
+
       {/* Features Section */}
       <section className="py-24 relative">
         <div className="container">

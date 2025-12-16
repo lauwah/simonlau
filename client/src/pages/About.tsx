@@ -123,19 +123,6 @@ export default function About() {
               </p>
             </div>
 
-            {/* ECMD Journey Image */}
-            <motion.div
-              initial={{ opacity: 0, scale: 0.95 }}
-              whileInView={{ opacity: 1, scale: 1 }}
-              className="rounded-2xl overflow-hidden border border-white/10"
-            >
-              <img 
-                src="/images/ecmd-journey-concept.png" 
-                alt="AI-ECMD Journey: Engage, Create, Manage, Design" 
-                className="w-full h-auto"
-              />
-            </motion.div>
-
             <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
               {ecmdJourney.map((step, index) => (
                 <motion.div

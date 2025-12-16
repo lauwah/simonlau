@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { FileText, Calendar, DollarSign, Target, CheckCircle2, ArrowRight, School, FlaskConical, Sparkles } from "lucide-react";
+import { FileText, Calendar, DollarSign, Target, CheckCircle2, ArrowRight, School, FlaskConical, Sparkles, Download } from "lucide-react";
 import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
 
@@ -13,6 +13,7 @@ const programs = [
     period: "至 2027/28 學年",
     deadline: "2026年2月28日",
     target: "公帑資助中小學",
+    pdfUrl: "https://applications.edb.gov.hk/circular/upload/EDBCM/EDBCM25221C.pdf",
     icon: School,
     color: "text-cyan-400",
     bg: "bg-cyan-400/10",
@@ -42,6 +43,7 @@ const programs = [
     period: "至 2026/27 學年",
     deadline: "2025年2月28日",
     target: "公帑資助中學（初中科學科）",
+    pdfUrl: "https://www.edb.gov.hk/attachment/tc/curriculum-development/kla/science-edu/ai-for-sci/EDBCM24227_TC.pdf",
     icon: FlaskConical,
     color: "text-purple-400",
     bg: "bg-purple-400/10",
@@ -206,6 +208,17 @@ export default function FundingPrograms() {
                     <span className={`font-bold ${program.color} ml-2`}>{program.deadline}</span>
                   </p>
                 </div>
+
+                {/* PDF Download */}
+                <a
+                  href={program.pdfUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={`flex items-center justify-center gap-2 p-3 rounded-lg border ${program.border} hover:${program.bg} transition-colors`}
+                >
+                  <Download className={`h-5 w-5 ${program.color}`} />
+                  <span className="font-medium text-white">下載通函 PDF</span>
+                </a>
               </div>
             </motion.div>
           ))}

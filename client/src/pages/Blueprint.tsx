@@ -1,6 +1,7 @@
 import { motion } from "framer-motion";
 import { useState } from "react";
 import { cn } from "@/lib/utils";
+import InteractiveBlueprint from "@/components/InteractiveBlueprint";
 
 // Data for the blueprint
 const studentPillar = [
@@ -87,13 +88,16 @@ export default function Blueprint() {
           </p>
         </div>
 
-        {/* Original Blueprint Image */}
-        <div className="mb-16 rounded-2xl overflow-hidden border border-white/10 shadow-2xl">
-          <img 
-            src="/images/blueprint-original.png" 
-            alt="UCC AI Ecosystem Blueprint Original" 
-            className="w-full h-auto"
-          />
+        {/* Interactive Blueprint */}
+        <div className="mb-16">
+          <InteractiveBlueprint />
+          <p className="text-center text-sm text-muted-foreground mt-4 flex items-center justify-center gap-2">
+            <span className="relative flex h-3 w-3">
+              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75"></span>
+              <span className="relative inline-flex rounded-full h-3 w-3 bg-primary"></span>
+            </span>
+            Hover and click on the blueprint blocks to explore details
+          </p>
         </div>
 
         {/* Interactive Blueprint Visualization */}

@@ -111,8 +111,17 @@ export default function GrowthJourney() {
         </div>
 
         <div className="relative">
-          {/* Connecting Line */}
-          <div className="absolute left-8 md:left-1/2 top-0 bottom-0 w-1 bg-gradient-to-b from-yellow-400 via-pink-400 to-purple-500 opacity-30 hidden md:block" />
+          {/* Connecting Line - Static Background */}
+          <div className="absolute left-8 md:left-1/2 top-0 bottom-0 w-1 bg-white/5 hidden md:block" />
+          
+          {/* Connecting Line - Animated Progress */}
+          <motion.div 
+            className="absolute left-8 md:left-1/2 top-0 w-1 bg-gradient-to-b from-yellow-400 via-pink-400 to-purple-500 hidden md:block origin-top"
+            initial={{ scaleY: 0 }}
+            whileInView={{ scaleY: 1 }}
+            viewport={{ once: true, margin: "0px" }}
+            transition={{ duration: 2, ease: "easeInOut" }}
+          />
 
           <div className="space-y-24">
             {journeySteps.map((step, index) => {

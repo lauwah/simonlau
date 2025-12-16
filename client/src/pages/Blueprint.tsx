@@ -73,17 +73,6 @@ const teacherPillar = [
   }
 ];
 
-// eClass PIA Gen Features
-const piaGenFeatures = [
-  { icon: "🎵", title: "Gen Audio", desc: "聆聽錄音生成助理", color: "from-green-500 to-emerald-600" },
-  { icon: "🖼️", title: "Gen Image", desc: "圖像編輯小工具", color: "from-blue-500 to-cyan-600" },
-  { icon: "📝", title: "Gen Worksheet", desc: "工作紙製作助手", color: "from-purple-500 to-violet-600" },
-  { icon: "🎬", title: "Gen Media Summary", desc: "教學影音摘要助手", color: "from-orange-500 to-amber-600" },
-  { icon: "🎮", title: "Gen Interactive", desc: "互動材料製作助手", color: "from-pink-500 to-rose-600" },
-  { icon: "📊", title: "Gen Infographic", desc: "圖表製作助手", color: "from-cyan-500 to-teal-600" },
-  { icon: "📹", title: "Gen Subtitle", desc: "影片字幕小幫手", color: "from-indigo-500 to-blue-600" },
-];
-
 export default function Blueprint() {
   const [activeTab, setActiveTab] = useState<"student" | "teacher">("student");
 
@@ -201,27 +190,6 @@ export default function Blueprint() {
               Empowering teachers to <strong className="text-white">CREATE</strong> diverse teaching resources with AI.
               Beyond admin efficiency, PIA enables teachers to generate educational materials instantly.
             </p>
-          </div>
-
-          {/* Gen Features Grid */}
-          <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-7 gap-4 mb-12">
-            {piaGenFeatures.map((feature, index) => (
-              <motion.div
-                key={index}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                transition={{ delay: index * 0.05 }}
-                whileHover={{ scale: 1.05, y: -5 }}
-                className="glass-card p-4 rounded-xl text-center cursor-pointer group relative overflow-hidden"
-              >
-                <div className={`absolute inset-0 bg-gradient-to-br ${feature.color} opacity-0 group-hover:opacity-20 transition-opacity`} />
-                <div className="relative z-10">
-                  <span className="text-3xl mb-2 block">{feature.icon}</span>
-                  <h4 className="font-bold text-sm mb-1 group-hover:text-green-400 transition-colors">{feature.title}</h4>
-                  <p className="text-xs text-muted-foreground">{feature.desc}</p>
-                </div>
-              </motion.div>
-            ))}
           </div>
 
           {/* Two Pillars of eClass PIA */}

@@ -14,10 +14,10 @@ export default function Footer() {
         <div>
           <h4 className="font-medium mb-4">Navigation</h4>
           <ul className="space-y-2 text-sm text-muted-foreground">
-            <li><Link href="/"><a className="hover:text-primary transition-colors">Home</a></Link></li>
-            <li><Link href="/blueprint"><a className="hover:text-primary transition-colors">Blueprint</a></Link></li>
-            <li><Link href="/growth-journey"><a className="hover:text-primary transition-colors">Growth Journey</a></Link></li>
-            <li><Link href="/about"><a className="hover:text-primary transition-colors">About</a></Link></li>
+            <li><Link href="/" className="hover:text-primary transition-colors">Home</Link></li>
+            <li><Link href="/blueprint" className="hover:text-primary transition-colors">Blueprint</Link></li>
+            <li><Link href="/growth-journey" className="hover:text-primary transition-colors">Growth Journey</Link></li>
+            <li><Link href="/about" className="hover:text-primary transition-colors">About</Link></li>
           </ul>
         </div>
 

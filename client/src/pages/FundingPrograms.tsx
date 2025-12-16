@@ -63,27 +63,27 @@ const programs = [
 const alignmentPoints = [
   {
     requirement: "在 3 個以上科目推行 AI 教學",
-    response: "Teacher Pillar 工具覆蓋所有科目",
+    response: "Engage and Manage",
     icon: Target
   },
   {
     requirement: "發展 6 個 AI 教學例子",
-    response: "eClass PIA 的 7 個 Gen 功能可生成無限資源",
+    response: "Create and Design",
     icon: Sparkles
   },
   {
     requirement: "提升學生 AI 素養",
-    response: "Student Pillar 完整 E-C-M-D 成長旅程",
+    response: "AI-ECMD Growth Journey",
     icon: CheckCircle2
   },
   {
     requirement: "安全的 AI 環境",
-    response: "On-premise LLM Stack (Mac Studio) 確保數據私隱",
+    response: "On-premise LLM Stack",
     icon: CheckCircle2
   },
   {
     requirement: "綜合 AI 平台",
-    response: "eClass PIA 整合行政與教學，發展無限可能",
+    response: "Gen@eClass-PIA發展無限可能",
     icon: CheckCircle2
   }
 ];
@@ -232,7 +232,7 @@ export default function FundingPrograms() {
         >
           <div className="text-center mb-8">
             <h2 className="text-3xl font-display font-bold mb-4">
-              UCC AI Blueprint <span className="text-primary">如何符合計劃要求</span>
+              UCC AI Blueprint <span className="text-primary">如何回應計劃要求</span>
             </h2>
             <p className="text-muted-foreground max-w-2xl mx-auto">
               我們的 AI Ecosystem Blueprint 不僅符合政府撥款計劃的所有要求，

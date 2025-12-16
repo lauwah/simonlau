@@ -17,6 +17,10 @@ interface Hotspot {
   description: string;
   details: string[];
   tags: string[];
+  link?: {
+    text: string;
+    url: string;
+  };
 }
 
 const hotspots: Hotspot[] = [
@@ -111,13 +115,18 @@ const hotspots: Hotspot[] = [
     left: "60%",
     width: "18%",
     height: "10%",
-    description: "Experience Design focusing on Persona Experience.",
+    description: "Experience Design focusing on Persona Experience. Now evolving into a Personal AI running locally.",
     details: [
       "Focus: Experience Design",
       "Action: Create & Design",
-      "Tool: Persona Experience"
+      "Evolution: Personal AI Experience",
+      "New: Native Mac Application"
     ],
-    tags: ["Design", "Persona"]
+    tags: ["Design", "Persona", "On-premise", "Mac App"],
+    link: {
+      text: "Download Mac App",
+      url: "https://mac.estha.ai/"
+    }
   },
   {
     id: "teacher-assessment",
@@ -289,7 +298,19 @@ export default function InteractiveBlueprint() {
             </div>
           </div>
 
-          <div className="mt-6 flex justify-end">
+          <div className="mt-6 flex justify-between items-center">
+            {selectedHotspot?.link ? (
+              <a 
+                href={selectedHotspot.link.url} 
+                target="_blank" 
+                rel="noopener noreferrer"
+                className="text-sm text-primary hover:text-primary/80 hover:underline flex items-center gap-1"
+              >
+                {selectedHotspot.link.text} <ChevronRight className="h-3 w-3" />
+              </a>
+            ) : (
+              <div />
+            )}
             <Button onClick={() => setSelectedHotspot(null)}>
               Close
             </Button>

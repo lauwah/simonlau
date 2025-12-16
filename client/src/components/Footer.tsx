@@ -24,9 +24,9 @@ export default function Footer() {
         <div>
           <h4 className="font-medium mb-4">Resources</h4>
           <ul className="space-y-2 text-sm text-muted-foreground">
+            <li><a href="https://ai-lauwah.base44.app/" target="_blank" rel="noopener noreferrer" className="hover:text-primary transition-colors">AI Apps Portal</a></li>
             <li><a href="#" className="hover:text-primary transition-colors">Documentation</a></li>
             <li><a href="#" className="hover:text-primary transition-colors">Case Studies</a></li>
-            <li><a href="#" className="hover:text-primary transition-colors">Research Papers</a></li>
           </ul>
         </div>
 

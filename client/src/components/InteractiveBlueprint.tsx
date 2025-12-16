@@ -364,7 +364,7 @@ export default function InteractiveBlueprint() {
       {/* Image Container */}
       <div className="relative aspect-[16/9] w-full">
         <img
-          src="/images/blueprint-original.png"
+          src="/images/ucc-blueprint-diagram.png"
           alt="UCC AI Ecosystem Blueprint"
           className="w-full h-full object-contain"
         />

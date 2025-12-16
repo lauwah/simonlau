@@ -13,3 +13,5 @@
 
 - [x] Generate visual images for three core concepts on About page
 - [x] Add "Learn More" button linking to Growth Journey page in AI-ECMD section
+
+- [x] Update Blueprint page with new UCC AI Blueprint image

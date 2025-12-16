@@ -30,7 +30,7 @@ export default function Home() {
             transition={{ duration: 0.8 }}
           >
             <span className="inline-block px-4 py-1.5 rounded-full border border-primary/30 bg-primary/10 text-primary text-sm font-medium mb-6 backdrop-blur-sm">
-              UCC AI Ecosystem Blueprint
+              United Christian College
             </span>
             <h1 className="text-5xl md:text-7xl font-display font-bold tracking-tight mb-6 glow-text">
               From Regulation <br />

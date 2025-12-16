@@ -105,8 +105,7 @@ export default function FundingPrograms() {
             政府 AI 教育撥款計劃
           </h1>
           <p className="text-xl text-muted-foreground max-w-3xl mx-auto">
-            教育局推出多項撥款計劃，支援學校善用人工智能提升學與教效能。
-            UCC AI Ecosystem Blueprint 完全符合並超越計劃要求。
+            政府推進中小學數字教育，並透過優質教育基金預留 20 億元，推進數字教育策略發展，實現各科目教師善用人工智能輔助教學的目標。
           </p>
         </motion.div>
 

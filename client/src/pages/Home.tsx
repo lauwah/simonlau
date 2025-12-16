@@ -1,7 +1,7 @@
 import { useAuth } from "@/_core/hooks/useAuth";
 import { Button } from "@/components/ui/button";
 import { Link } from "wouter";
-import { ArrowRight, Sparkles, Layers, TrendingUp } from "lucide-react";
+import { ArrowRight, Sparkles, Layers } from "lucide-react";
 import { motion } from "framer-motion";
 
 export default function Home() {
@@ -132,60 +132,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Features Section */}
-      <section className="py-24 relative">
-        <div className="container">
-          <div className="grid md:grid-cols-3 gap-8">
-            <motion.div 
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: 0.1 }}
-              className="glass-card p-8 rounded-2xl space-y-4 hover:border-primary/50 transition-colors"
-            >
-              <div className="h-12 w-12 rounded-lg bg-primary/20 flex items-center justify-center text-primary">
-                <Layers className="h-6 w-6" />
-              </div>
-              <h3 className="text-2xl font-display font-bold">Dual Pillars</h3>
-              <p className="text-muted-foreground">
-                A structured approach focusing on both Student Learning Journey and Teacher Empowerment.
-              </p>
-            </motion.div>
 
-            <motion.div 
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: 0.2 }}
-              className="glass-card p-8 rounded-2xl space-y-4 hover:border-secondary/50 transition-colors"
-            >
-              <div className="h-12 w-12 rounded-lg bg-secondary/20 flex items-center justify-center text-secondary">
-                <TrendingUp className="h-6 w-6" />
-              </div>
-              <h3 className="text-2xl font-display font-bold">Growth Journey</h3>
-              <p className="text-muted-foreground">
-                From Engage to Design. A clear path for evolving AI literacy and capability.
-              </p>
-            </motion.div>
-
-            <motion.div 
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: 0.3 }}
-              className="glass-card p-8 rounded-2xl space-y-4 hover:border-accent/50 transition-colors"
-            >
-              <div className="h-12 w-12 rounded-lg bg-accent/20 flex items-center justify-center text-accent">
-                <Sparkles className="h-6 w-6" />
-              </div>
-              <h3 className="text-2xl font-display font-bold">Innovation</h3>
-              <p className="text-muted-foreground">
-                Leveraging cutting-edge tools like Gemini Enterprise and custom AI workspaces.
-              </p>
-            </motion.div>
-          </div>
-        </div>
-      </section>
     </div>
   );
 }

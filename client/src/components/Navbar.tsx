@@ -8,7 +8,7 @@ export default function Navbar() {
   const navItems = [
     { name: "Home", path: "/" },
     { name: "Blueprint", path: "/blueprint" },
-    { name: "Growth Journey", path: "/growth-journey" },
+    { name: "ECMD Journey", path: "/growth-journey" },
     { name: "About", path: "/about" },
   ];
 

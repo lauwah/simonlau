@@ -113,7 +113,8 @@ const hotspots: Hotspot[] = [
       "Tech: On-premise Solution",
       "Launch: Jan 2026"
     ],
-    tags: ["Junior", "Engage", "Jan 2026"]
+    tags: ["Junior", "Engage", "Jan 2026"],
+    launchDate: "2026-01-01"
   },
   {
     id: "student-literacy",

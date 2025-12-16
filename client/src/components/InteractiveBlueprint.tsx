@@ -214,6 +214,29 @@ const hotspots: Hotspot[] = [
 
 export default function InteractiveBlueprint() {
   const [selectedHotspot, setSelectedHotspot] = useState<Hotspot | null>(null);
+  const [activeConnection, setActiveConnection] = useState<string | null>(null);
+
+  // Define connections from Infrastructure to Apps
+  const connections = [
+    { from: "infra-llm", to: "student-junior", color: "from-blue-500 to-orange-400" }, // To Pave Core
+    { from: "infra-llm", to: "student-senior", color: "from-blue-500 to-yellow-400" }, // To Pave Vibestudio
+    { from: "infra-llm", to: "teacher-experience", color: "from-blue-500 to-purple-400" }, // To Estha.ai
+  ];
+
+  const getHotspotCenter = (id: string) => {
+    const hotspot = hotspots.find(h => h.id === id);
+    if (!hotspot) return { x: 0, y: 0 };
+    
+    const top = parseFloat(hotspot.top);
+    const left = parseFloat(hotspot.left);
+    const width = parseFloat(hotspot.width);
+    const height = parseFloat(hotspot.height);
+    
+    return {
+      x: left + width / 2,
+      y: top + height / 2
+    };
+  };
 
   return (
     <div className="relative w-full max-w-6xl mx-auto rounded-xl overflow-hidden shadow-2xl border border-white/10 bg-black/40 backdrop-blur-sm">
@@ -225,12 +248,64 @@ export default function InteractiveBlueprint() {
           className="w-full h-full object-contain"
         />
 
+        {/* Connections Layer */}
+        <svg className="absolute inset-0 w-full h-full pointer-events-none z-0">
+          <AnimatePresence>
+            {activeConnection === "infra-llm" && connections.map((conn, index) => {
+              const start = getHotspotCenter(conn.from);
+              const end = getHotspotCenter(conn.to);
+              
+              return (
+                <g key={`${conn.from}-${conn.to}`}>
+                  {/* Energy Beam */}
+                  <motion.path
+                    d={`M ${start.x}% ${start.y}% Q ${start.x}% ${(start.y + end.y)/2}% ${end.x}% ${end.y}%`}
+                    fill="none"
+                    stroke="url(#gradient-beam)"
+                    strokeWidth="4"
+                    strokeLinecap="round"
+                    initial={{ pathLength: 0, opacity: 0 }}
+                    animate={{ pathLength: 1, opacity: 0.8 }}
+                    exit={{ opacity: 0 }}
+                    transition={{ duration: 0.8, ease: "easeOut" }}
+                  />
+                  
+                  {/* Moving Particle */}
+                  <motion.circle
+                    r="4"
+                    fill="white"
+                    initial={{ offsetDistance: "0%" }}
+                    animate={{ offsetDistance: "100%" }}
+                    transition={{ 
+                      duration: 1.5, 
+                      repeat: Infinity, 
+                      ease: "linear",
+                      delay: index * 0.2 
+                    }}
+                    style={{
+                      offsetPath: `path("M ${start.x}% ${start.y}% Q ${start.x}% ${(start.y + end.y)/2}% ${end.x}% ${end.y}%")`
+                    }}
+                  />
+                </g>
+              );
+            })}
+          </AnimatePresence>
+          <defs>
+            <linearGradient id="gradient-beam" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stopColor="#3b82f6" />
+              <stop offset="100%" stopColor="#a855f7" />
+            </linearGradient>
+          </defs>
+        </svg>
+
         {/* Hotspots Overlay */}
-        <div className="absolute inset-0">
+        <div className="absolute inset-0 z-10">
           {hotspots.map((hotspot) => (
             <motion.button
               key={hotspot.id}
               className="absolute group cursor-pointer"
+              onMouseEnter={() => setActiveConnection(hotspot.id)}
+              onMouseLeave={() => setActiveConnection(null)}
               style={{
                 top: hotspot.top,
                 left: hotspot.left,

@@ -9,6 +9,7 @@ import Home from "./pages/Home";
 import Blueprint from "./pages/Blueprint";
 import GrowthJourney from "./pages/GrowthJourney";
 import About from "./pages/About";
+import FundingPrograms from "./pages/FundingPrograms";
 import { useEffect } from "react";
 function Router() {
   const [location] = useLocation();
@@ -28,6 +29,9 @@ function Router() {
       case "/about":
         document.title = "About Us | " + baseTitle;
         break;
+      case "/funding":
+        document.title = "Funding Programs | " + baseTitle;
+        break;
       default:
         document.title = baseTitle;
     }
@@ -40,6 +44,7 @@ function Router() {
         <Route path="/blueprint" component={Blueprint} />
         <Route path="/growth-journey" component={GrowthJourney} />
         <Route path="/about" component={About} />
+        <Route path="/funding" component={FundingPrograms} />
         <Route component={NotFound} />
       </Switch>
     </Layout>

@@ -17,3 +17,7 @@
 - [x] Update Blueprint page with new UCC AI Blueprint image
 
 - [x] Change ECMD layout from linear to 2x2 grid (EC on top, MD on bottom)
+
+- [x] Create new Government Funding page with two AI grant programs details
+- [x] Add alignment points showing how UCC AI Blueprint meets program requirements
+- [x] Add link to the new page in Resources section

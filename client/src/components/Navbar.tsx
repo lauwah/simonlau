@@ -16,7 +16,7 @@ export default function Navbar() {
     <nav className="fixed top-0 left-0 right-0 z-50 border-b border-white/10 bg-background/80 backdrop-blur-md">
       <div className="container flex h-16 items-center justify-between">
         <Link href="/" className="flex items-center gap-2 font-display text-xl font-bold tracking-tighter">
-          <div className="h-8 w-8 rounded-lg bg-gradient-to-br from-cyan-500 to-blue-600" />
+          <img src="/images/school-logo.png" alt="UCC Logo" className="h-10 w-auto" />
           <span className="bg-gradient-to-r from-white to-white/80 bg-clip-text text-transparent">
             UCC AI Blueprint
           </span>

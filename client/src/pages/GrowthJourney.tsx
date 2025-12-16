@@ -157,12 +157,14 @@ export default function GrowthJourney() {
                     {/* Related Tools Tags */}
                     <div className={`flex flex-wrap gap-2 mb-6 ${isEven ? "md:justify-end" : "md:justify-start"}`}>
                       {step.tools?.map((tool) => (
-                        <span 
+                        <a 
                           key={tool} 
-                          className={`px-2 py-1 rounded text-xs font-medium border ${step.border} ${step.color} bg-black/20`}
+                          href={`/blueprint#${tool.replace(/\s+/g, '-').toLowerCase()}`}
+                          className={`px-2 py-1 rounded text-xs font-medium border ${step.border} ${step.color} bg-black/20 hover:bg-white/10 transition-colors cursor-pointer flex items-center gap-1`}
                         >
                           {tool}
-                        </span>
+                          <span className="opacity-50 text-[10px]">↗</span>
+                        </a>
                       ))}
                     </div>
                     

@@ -37,9 +37,10 @@ const hotspots: Hotspot[] = [
     details: [
       "Target: All Students",
       "Goal: Create & Vocab Builder",
-      "Role: Foundation Layer"
+      "Role: Foundation Layer",
+      "Launch: July 2025"
     ],
-    tags: ["Foundation", "Vocab"]
+    tags: ["Foundation", "Vocab", "July 2025"]
   },
   {
     id: "student-junior",
@@ -53,9 +54,10 @@ const hotspots: Hotspot[] = [
     details: [
       "Target: Junior Forms",
       "Goal: Engage & Student-Led Learning",
-      "Tech: On-premise Solution"
+      "Tech: On-premise Solution",
+      "Launch: Jan 2026"
     ],
-    tags: ["Junior", "Engage"]
+    tags: ["Junior", "Engage", "Jan 2026"]
   },
   {
     id: "student-literacy",
@@ -69,9 +71,10 @@ const hotspots: Hotspot[] = [
     details: [
       "Target: Literacy (Selected)",
       "Goal: Engage & Create",
-      "Outcome: Visual Storytelling"
+      "Outcome: Visual Storytelling",
+      "Launch: Nov 2025"
     ],
-    tags: ["Literacy", "Storytelling"]
+    tags: ["Literacy", "Storytelling", "Nov 2025"]
   },
   {
     id: "student-senior",
@@ -85,9 +88,10 @@ const hotspots: Hotspot[] = [
     details: [
       "Target: Senior/Advanced",
       "Goal: Design & Build",
-      "Concept: Build without Limits"
+      "Concept: Build without Limits",
+      "Launch: Jan 2026"
     ],
-    tags: ["Advanced", "App Design"]
+    tags: ["Advanced", "App Design", "Jan 2026"]
   },
 
   // Teacher Pillar
@@ -103,9 +107,10 @@ const hotspots: Hotspot[] = [
     details: [
       "Focus: Efficiency",
       "Action: Create & Manage",
-      "Tool: AI Workspace"
+      "Tool: AI Workspace",
+      "Launch: Sept 2025"
     ],
-    tags: ["Efficiency", "Management"]
+    tags: ["Efficiency", "Management", "Sept 2025"]
   },
   {
     id: "teacher-experience",
@@ -120,9 +125,10 @@ const hotspots: Hotspot[] = [
       "Focus: Experience Design",
       "Action: Create & Design",
       "Evolution: Personal AI Experience",
-      "New: Native Mac Application"
+      "New: Native Mac Application",
+      "Launch: April 2025"
     ],
-    tags: ["Design", "Persona", "On-premise", "Mac App"],
+    tags: ["Design", "Persona", "On-premise", "Mac App", "April 2025"],
     link: {
       text: "Download Mac App",
       url: "https://mac.estha.ai/"
@@ -140,9 +146,10 @@ const hotspots: Hotspot[] = [
     details: [
       "Focus: Assessment",
       "Action: Engage & Create",
-      "Tool: Assessment Chain"
+      "Tool: Assessment Chain",
+      "Launch: Oct 2025"
     ],
-    tags: ["Assessment", "Engage"]
+    tags: ["Assessment", "Engage", "Oct 2025"]
   },
   {
     id: "teacher-research",
@@ -156,9 +163,10 @@ const hotspots: Hotspot[] = [
     details: [
       "Focus: High-End Research",
       "Action: Deep Research & Design",
-      "Platform: Enterprise Grade"
+      "Platform: Enterprise Grade",
+      "Launch: Jan 2026"
     ],
-    tags: ["Research", "Enterprise"]
+    tags: ["Research", "Enterprise", "Jan 2026"]
   },
   {
     id: "teacher-autonomy",
@@ -190,12 +198,12 @@ const hotspots: Hotspot[] = [
     details: [
       "Hardware: Mac Studio",
       "Feature: Safe Sandbox",
-      "Priority: Privacy First"
+      "Priority: Privacy First",
+      "Launch: Jan 2026"
     ],
-    tags: ["Infrastructure", "Privacy"]
+    tags: ["Infrastructure", "Privacy", "Jan 2026"]
   },
-  {
-    id: "infra-admin",
+  {    id: "infra-admin",
     title: "eClass PIA (Smart Admin)",
     category: "Infrastructure",
     top: "78%",
@@ -206,15 +214,45 @@ const hotspots: Hotspot[] = [
     details: [
       "Focus: Admin Optimization",
       "System: Smart Admin",
-      "Integration: eClass"
+      "Integration: eClass",
+      "Launch: Jan 2025"
     ],
-    tags: ["Admin", "Optimization"]
-  }
+    tags: ["Admin", "Optimization", "Jan 2025"]
+  },
 ];
 
 export default function InteractiveBlueprint() {
   const [selectedHotspot, setSelectedHotspot] = useState<Hotspot | null>(null);
   const [activeConnection, setActiveConnection] = useState<string | null>(null);
+
+  // Handle URL hash for direct linking
+  if (typeof window !== 'undefined') {
+    const hash = window.location.hash.replace('#', '');
+    if (hash && !selectedHotspot) {
+      // Create a mapping for tool names to hotspot IDs
+      const toolToIdMap: Record<string, string> = {
+        "ai-english-platform": "student-foundation",
+        "pave-core": "student-junior",
+        "lexstory": "student-literacy",
+        "pave-vibestudio": "student-senior",
+        "kuse.ai": "teacher-efficiency",
+        "estha.ai": "teacher-experience",
+        "exampedite": "teacher-assessment",
+        "google-gemini-enterprise": "teacher-research",
+        "eclass-pia": "infra-admin",
+        "on-premise-llm-stack": "infra-llm"
+      };
+
+      const targetId = toolToIdMap[hash] || hash;
+      const targetHotspot = hotspots.find(h => h.id === targetId || h.title.toLowerCase().replace(/\s+/g, '-') === hash);
+      
+      if (targetHotspot) {
+        setSelectedHotspot(targetHotspot);
+        // Clear hash to prevent reopening on refresh
+        window.history.replaceState(null, '', window.location.pathname);
+      }
+    }
+  }
 
   // Define connections from Infrastructure to Apps
   const connections = [

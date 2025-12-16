@@ -271,21 +271,28 @@ const hotspots: Hotspot[] = [
     tags: ["Infrastructure", "Privacy", "Jan 2026"],
     launchDate: "2026-01-01"
   },
-  {    id: "infra-admin",
-    title: "eClass PIA (Smart Admin)",
+  {
+    id: "infra-admin",
+    title: "eClass PIA (Comprehensive AI)",
     category: "Infrastructure",
     top: "78%",
     left: "58%",
     width: "15%",
     height: "15%",
-    description: "Admin Optimization and Smart Administration.",
+    description: "Comprehensive AI tool empowering teachers to CREATE teaching resources. Beyond admin efficiency, PIA enables teachers to Gen (generate) diverse educational materials.",
     details: [
-      "Focus: Admin Optimization",
-      "System: Smart Admin",
-      "Integration: eClass",
-      "Launch: Jan 2025"
+      "🎯 Role: Comprehensive AI Assistant for Teachers",
+      "📋 Admin: Smart Administration & Efficiency",
+      "🎵 Gen Audio: 聆聽錄音生成助理",
+      "🖼️ Gen Image: 圖像編輯小工具",
+      "📝 Gen Worksheet: 工作紙製作助手",
+      "🎬 Gen Media Summary: 教學影音摘要助手",
+      "🎮 Gen Interactive Material: 互動材料製作助手",
+      "📊 Gen Infographic: 圖表製作助手",
+      "📹 Gen Video Subtitle: 影片字幕小幫手",
+      "Launch: Jan 2025 (Active)"
     ],
-    tags: ["Admin", "Optimization", "Jan 2025"]
+    tags: ["Gen Audio", "Gen Image", "Gen Worksheet", "Gen Media Summary", "Gen Interactive", "Gen Infographic", "Gen Subtitle"]
   },
 ];
 
@@ -323,10 +330,18 @@ export default function InteractiveBlueprint() {
   }
 
   // Define connections from Infrastructure to Apps
-  const connections = [
+  const llmConnections = [
     { from: "infra-llm", to: "student-junior", color: "from-blue-500 to-orange-400" }, // To Pave Core
     { from: "infra-llm", to: "student-senior", color: "from-blue-500 to-yellow-400" }, // To Pave Vibestudio
     { from: "infra-llm", to: "teacher-experience", color: "from-blue-500 to-purple-400" }, // To Estha.ai
+  ];
+
+  // eClass PIA connections to Teacher Pillar - showing comprehensive AI support
+  const piaConnections = [
+    { from: "infra-admin", to: "teacher-efficiency", color: "from-green-500 to-blue-400" }, // To Kuse.ai
+    { from: "infra-admin", to: "teacher-experience", color: "from-green-500 to-purple-400" }, // To Estha.ai
+    { from: "infra-admin", to: "teacher-assessment", color: "from-green-500 to-red-400" }, // To Exampedite
+    { from: "infra-admin", to: "teacher-research", color: "from-green-500 to-yellow-400" }, // To Gemini
   ];
 
   const getHotspotCenter = (id: string) => {
@@ -357,13 +372,13 @@ export default function InteractiveBlueprint() {
         {/* Connections Layer */}
         <svg className="absolute inset-0 w-full h-full pointer-events-none z-0">
           <AnimatePresence>
-            {activeConnection === "infra-llm" && connections.map((conn, index) => {
+            {/* LLM Stack Connections */}
+            {activeConnection === "infra-llm" && llmConnections.map((conn) => {
               const start = getHotspotCenter(conn.from);
               const end = getHotspotCenter(conn.to);
               
               return (
                 <g key={`${conn.from}-${conn.to}`}>
-                  {/* Energy Beam */}
                   <motion.path
                     d={`M ${start.x}% ${start.y}% Q ${start.x}% ${(start.y + end.y)/2}% ${end.x}% ${end.y}%`}
                     fill="none"
@@ -375,22 +390,46 @@ export default function InteractiveBlueprint() {
                     exit={{ opacity: 0 }}
                     transition={{ duration: 0.8, ease: "easeOut" }}
                   />
-                  
-                  {/* Moving Particle */}
+                  {/* Glowing endpoint */}
                   <motion.circle
-                    r="4"
+                    cx={`${end.x}%`}
+                    cy={`${end.y}%`}
+                    r="6"
                     fill="white"
-                    initial={{ offsetDistance: "0%" } as any}
-                    animate={{ offsetDistance: "100%" } as any}
-                    transition={{ 
-                      duration: 1.5, 
-                      repeat: Infinity, 
-                      ease: "linear",
-                      delay: index * 0.2 
-                    }}
-                    style={{
-                      offsetPath: `path("M ${start.x}% ${start.y}% Q ${start.x}% ${(start.y + end.y)/2}% ${end.x}% ${end.y}%")`
-                    }}
+                    initial={{ opacity: 0, scale: 0 }}
+                    animate={{ opacity: [0.5, 1, 0.5], scale: [0.8, 1.2, 0.8] }}
+                    transition={{ duration: 1.5, repeat: Infinity, ease: "easeInOut" }}
+                  />
+                </g>
+              );
+            })}
+            {/* eClass PIA Connections - Green energy beams to Teacher Pillar */}
+            {activeConnection === "infra-admin" && piaConnections.map((conn) => {
+              const start = getHotspotCenter(conn.from);
+              const end = getHotspotCenter(conn.to);
+              
+              return (
+                <g key={`${conn.from}-${conn.to}`}>
+                  <motion.path
+                    d={`M ${start.x}% ${start.y}% Q ${(start.x + end.x)/2}% ${start.y}% ${end.x}% ${end.y}%`}
+                    fill="none"
+                    stroke="url(#gradient-beam-pia)"
+                    strokeWidth="4"
+                    strokeLinecap="round"
+                    initial={{ pathLength: 0, opacity: 0 }}
+                    animate={{ pathLength: 1, opacity: 0.8 }}
+                    exit={{ opacity: 0 }}
+                    transition={{ duration: 0.8, ease: "easeOut" }}
+                  />
+                  {/* Glowing endpoint */}
+                  <motion.circle
+                    cx={`${end.x}%`}
+                    cy={`${end.y}%`}
+                    r="6"
+                    fill="#22c55e"
+                    initial={{ opacity: 0, scale: 0 }}
+                    animate={{ opacity: [0.5, 1, 0.5], scale: [0.8, 1.2, 0.8] }}
+                    transition={{ duration: 1.5, repeat: Infinity, ease: "easeInOut" }}
                   />
                 </g>
               );
@@ -400,6 +439,10 @@ export default function InteractiveBlueprint() {
             <linearGradient id="gradient-beam" x1="0%" y1="0%" x2="100%" y2="0%">
               <stop offset="0%" stopColor="#3b82f6" />
               <stop offset="100%" stopColor="#a855f7" />
+            </linearGradient>
+            <linearGradient id="gradient-beam-pia" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stopColor="#22c55e" />
+              <stop offset="100%" stopColor="#06b6d4" />
             </linearGradient>
           </defs>
         </svg>

@@ -5,7 +5,7 @@ import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/comp
 // Gantt Chart Data
 const timelineData = [
   // 2025 Q1
-  { name: "eClass PIA", start: "2025-01-01", end: "2026-01-31", category: "Infrastructure", status: "Live", stage: "Manage" },
+  { name: "eClass PIA", start: "2025-01-01", end: "2026-01-31", category: "Infrastructure", status: "Live", stage: "Create" },
   // 2025 Q2
   { name: "Estha.ai", start: "2025-04-01", end: "2026-01-31", category: "Teacher", status: "Live", stage: "Design" },
   // 2025 Q3
@@ -52,7 +52,7 @@ const journeySteps = [
     bg: "bg-pink-400/10",
     border: "border-pink-400/20",
     description: "Moving from passive consumption to active creation. Using AI as a tool to build, write, and generate content.",
-    tools: ["LexStory", "Kuse.ai", "Exampedite"],
+    tools: ["LexStory", "Kuse.ai", "Exampedite", "eClass PIA"],
     stories: [
       {
         title: "Visual Storytelling",
@@ -61,7 +61,7 @@ const journeySteps = [
       },
       {
         title: "Resource Generation",
-        content: "Teachers creating customized learning materials and assessments using Kuse.ai.",
+        content: "Teachers using eClass PIA to Gen Audio, Gen Worksheet, Gen Interactive Materials and more.",
         author: "Subject Panel Head"
       }
     ]
@@ -74,11 +74,11 @@ const journeySteps = [
     bg: "bg-cyan-400/10",
     border: "border-cyan-400/20",
     description: "Role of a Coach: Directing and Monitoring AI applications. Users learn to guide AI output and oversee its usage responsibly.",
-    tools: ["eClass PIA", "Kuse.ai", "Pave Core"],
+    tools: ["Kuse.ai", "Pave Core"],
     stories: [
       {
         title: "Workflow Optimization",
-        content: "Admin staff using eClass PIA to streamline school operations and data management.",
+        content: "Teachers using Kuse.ai to manage and organize AI-generated content effectively.",
         author: "Admin Team"
       },
       {

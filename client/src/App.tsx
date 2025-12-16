@@ -10,7 +10,6 @@ import Blueprint from "./pages/Blueprint";
 import GrowthJourney from "./pages/GrowthJourney";
 import About from "./pages/About";
 import { useEffect } from "react";
-
 function Router() {
   const [location] = useLocation();
 

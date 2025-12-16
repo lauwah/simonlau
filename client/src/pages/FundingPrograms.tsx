@@ -41,7 +41,7 @@ const programs = [
     circular: "EDBCM 227/2024",
     funding: "HK$100,000",
     period: "至 2026/27 學年",
-    deadline: "2025年2月28日",
+    deadline: "經已截止報名",
     target: "公帑資助中學（初中科學科）",
     pdfUrl: "https://www.edb.gov.hk/attachment/tc/curriculum-development/kla/science-edu/ai-for-sci/EDBCM24227_TC.pdf",
     icon: FlaskConical,

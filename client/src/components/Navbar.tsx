@@ -43,7 +43,7 @@ export default function Navbar() {
 
         <div className="flex items-center gap-4">
           <a href="https://ai-lauwah.base44.app/" target="_blank" rel="noopener noreferrer">
-            <Button variant="ghost" className="hidden sm:flex hover:bg-white/5 text-primary hover:text-primary/80">
+            <Button variant="ghost" className="flex hover:bg-white/5 text-primary hover:text-primary/80 font-bold">
               AI Apps
             </Button>
           </a>

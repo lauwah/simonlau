@@ -1,9 +1,64 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { ChevronRight, X } from "lucide-react";
+import { ChevronRight, X, Clock } from "lucide-react";
+
+// Countdown Timer Component
+function CountdownTimer({ targetDate }: { targetDate: string }) {
+  const [timeLeft, setTimeLeft] = useState({ days: 0, hours: 0, minutes: 0, seconds: 0 });
+
+  useEffect(() => {
+    const calculateTimeLeft = () => {
+      const difference = +new Date(targetDate) - +new Date();
+      if (difference > 0) {
+        setTimeLeft({
+          days: Math.floor(difference / (1000 * 60 * 60 * 24)),
+          hours: Math.floor((difference / (1000 * 60 * 60)) % 24),
+          minutes: Math.floor((difference / 1000 / 60) % 60),
+          seconds: Math.floor((difference / 1000) % 60),
+        });
+      } else {
+        setTimeLeft({ days: 0, hours: 0, minutes: 0, seconds: 0 });
+      }
+    };
+
+    calculateTimeLeft();
+    const timer = setInterval(calculateTimeLeft, 1000);
+    return () => clearInterval(timer);
+  }, [targetDate]);
+
+  return (
+    <div className="flex gap-2 mt-4 p-3 bg-black/30 rounded-lg border border-white/10">
+      <div className="flex items-center gap-2 text-primary">
+        <Clock className="w-4 h-4" />
+        <span className="text-xs font-medium uppercase tracking-wider">Launching in:</span>
+      </div>
+      <div className="flex gap-2 text-sm font-mono">
+        <div className="flex flex-col items-center">
+          <span className="font-bold text-white">{timeLeft.days}</span>
+          <span className="text-[10px] text-muted-foreground">DAYS</span>
+        </div>
+        <span className="text-muted-foreground">:</span>
+        <div className="flex flex-col items-center">
+          <span className="font-bold text-white">{timeLeft.hours.toString().padStart(2, '0')}</span>
+          <span className="text-[10px] text-muted-foreground">HRS</span>
+        </div>
+        <span className="text-muted-foreground">:</span>
+        <div className="flex flex-col items-center">
+          <span className="font-bold text-white">{timeLeft.minutes.toString().padStart(2, '0')}</span>
+          <span className="text-[10px] text-muted-foreground">MIN</span>
+        </div>
+        <span className="text-muted-foreground">:</span>
+        <div className="flex flex-col items-center">
+          <span className="font-bold text-white">{timeLeft.seconds.toString().padStart(2, '0')}</span>
+          <span className="text-[10px] text-muted-foreground">SEC</span>
+        </div>
+      </div>
+    </div>
+  );
+}
 
 // Define the hotspot data structure
 interface Hotspot {
@@ -21,6 +76,7 @@ interface Hotspot {
     text: string;
     url: string;
   };
+  launchDate?: string; // Format: YYYY-MM-DD
 }
 
 const hotspots: Hotspot[] = [
@@ -91,7 +147,8 @@ const hotspots: Hotspot[] = [
       "Concept: Build without Limits",
       "Launch: Jan 2026"
     ],
-    tags: ["Advanced", "App Design", "Jan 2026"]
+    tags: ["Advanced", "App Design", "Jan 2026"],
+    launchDate: "2026-01-01"
   },
 
   // Teacher Pillar
@@ -166,7 +223,8 @@ const hotspots: Hotspot[] = [
       "Platform: Enterprise Grade",
       "Launch: Jan 2026"
     ],
-    tags: ["Research", "Enterprise", "Jan 2026"]
+    tags: ["Research", "Enterprise", "Jan 2026"],
+    launchDate: "2026-01-01"
   },
   {
     id: "teacher-autonomy",
@@ -201,7 +259,8 @@ const hotspots: Hotspot[] = [
       "Priority: Privacy First",
       "Launch: Jan 2026"
     ],
-    tags: ["Infrastructure", "Privacy", "Jan 2026"]
+    tags: ["Infrastructure", "Privacy", "Jan 2026"],
+    launchDate: "2026-01-01"
   },
   {    id: "infra-admin",
     title: "eClass PIA (Smart Admin)",
@@ -410,6 +469,11 @@ export default function InteractiveBlueprint() {
               ))}
             </div>
           </div>
+
+          {/* Countdown Timer for Future Launches */}
+          {selectedHotspot?.launchDate && new Date(selectedHotspot.launchDate) > new Date() && (
+            <CountdownTimer targetDate={selectedHotspot.launchDate} />
+          )}
 
           <div className="mt-6 flex justify-between items-center">
             {selectedHotspot?.link ? (

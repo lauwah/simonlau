@@ -1,5 +1,20 @@
 import { motion } from "framer-motion";
-import { MessageCircle, Settings, PenTool, Palette } from "lucide-react";
+import { MessageCircle, Settings, PenTool, Palette, Calendar } from "lucide-react";
+import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
+
+// Gantt Chart Data
+const timelineData = [
+  { name: "Estha.ai", start: "2025-04-01", end: "2026-01-31", category: "Teacher", status: "Live" },
+  { name: "AI English Platform", start: "2025-07-01", end: "2026-01-31", category: "Student", status: "Live" },
+  { name: "Kuse.ai", start: "2025-09-01", end: "2026-01-31", category: "Teacher", status: "Live" },
+  { name: "Exampedite", start: "2025-10-01", end: "2026-01-31", category: "Teacher", status: "Upcoming" },
+  { name: "LexStory", start: "2025-11-01", end: "2026-01-31", category: "Student", status: "Upcoming" },
+  { name: "eClass PIA", start: "2025-01-01", end: "2026-01-31", category: "Infrastructure", status: "Live" },
+  { name: "Pave Core", start: "2026-01-01", end: "2026-01-31", category: "Student", status: "Upcoming" },
+  { name: "Pave Vibestudio", start: "2026-01-01", end: "2026-01-31", category: "Student", status: "Upcoming" },
+  { name: "Gemini Enterprise", start: "2026-01-01", end: "2026-01-31", category: "Teacher", status: "Upcoming" },
+  { name: "On-premise LLM", start: "2026-01-01", end: "2026-01-31", category: "Infrastructure", status: "Upcoming" },
+];
 
 const journeySteps = [
   {
@@ -112,6 +127,103 @@ export default function GrowthJourney() {
             alt="Ai-ECMD Growth Journey Original" 
             className="w-full h-auto"
           />
+        </div>
+
+        {/* Gantt Chart Progress Visualization */}
+        <div className="mb-32 max-w-5xl mx-auto">
+          <div className="flex items-center gap-3 mb-8">
+            <Calendar className="w-6 h-6 text-primary" />
+            <h2 className="text-2xl font-display font-bold text-white">Implementation Timeline</h2>
+          </div>
+          
+          <div className="glass-card p-6 rounded-xl border border-white/10 overflow-x-auto">
+            <div className="min-w-[800px]">
+              {/* Timeline Header */}
+              <div className="flex border-b border-white/10 pb-4 mb-4 text-sm text-muted-foreground font-mono">
+                <div className="w-48 shrink-0">Tool / Platform</div>
+                <div className="flex-1 grid grid-cols-12 gap-1 text-center text-xs">
+                  <div className="col-span-2">Q1 2025</div>
+                  <div className="col-span-2">Q2 2025</div>
+                  <div className="col-span-2">Q3 2025</div>
+                  <div className="col-span-2">Q4 2025</div>
+                  <div className="col-span-4 border-l border-white/10 bg-white/5">Q1 2026 (Launch)</div>
+                </div>
+              </div>
+
+              {/* Timeline Rows */}
+              <div className="space-y-3">
+                {timelineData.map((item, index) => {
+                  // Calculate position and width based on dates
+                  // Total span: Jan 2025 to Jan 2026 (13 months)
+                  const startDate = new Date(item.start);
+                  const startMonth = startDate.getMonth() + (startDate.getFullYear() - 2025) * 12;
+                  const duration = 13 - startMonth; // Until Jan 2026
+                  
+                  // Grid has 12 columns representing quarters, but we need finer grain
+                  // Let's map 13 months to 100% width
+                  const leftPos = (startMonth / 13) * 100;
+                  const width = (duration / 13) * 100;
+
+                  return (
+                    <div key={index} className="flex items-center group">
+                      <div className="w-48 shrink-0 text-sm font-medium text-slate-300 flex items-center gap-2">
+                        <div className={`w-2 h-2 rounded-full ${
+                          item.category === 'Student' ? 'bg-orange-400' : 
+                          item.category === 'Teacher' ? 'bg-purple-400' : 'bg-blue-400'
+                        }`} />
+                        {item.name}
+                      </div>
+                      <div className="flex-1 relative h-8 bg-white/5 rounded-full overflow-hidden">
+                        {/* Progress Bar */}
+                        <TooltipProvider>
+                          <Tooltip>
+                            <TooltipTrigger asChild>
+                              <motion.div 
+                                className={`absolute h-full rounded-full flex items-center px-3 text-[10px] font-bold text-black/70 whitespace-nowrap cursor-help
+                                  ${item.category === 'Student' ? 'bg-gradient-to-r from-orange-500/80 to-orange-300' : 
+                                    item.category === 'Teacher' ? 'bg-gradient-to-r from-purple-500/80 to-purple-300' : 
+                                    'bg-gradient-to-r from-blue-500/80 to-blue-300'}
+                                `}
+                                style={{ left: `${leftPos}%`, width: `${width}%` }}
+                                initial={{ width: 0 }}
+                                whileInView={{ width: `${width}%` }}
+                                viewport={{ once: true }}
+                                transition={{ duration: 1, delay: index * 0.1 }}
+                              >
+                                {item.status === 'Live' && <span className="ml-auto">LIVE</span>}
+                              </motion.div>
+                            </TooltipTrigger>
+                            <TooltipContent>
+                              <p>{item.name}</p>
+                              <p className="text-xs text-muted-foreground">Launch: {item.start}</p>
+                            </TooltipContent>
+                          </Tooltip>
+                        </TooltipProvider>
+
+                        {/* Current Date Marker Line */}
+                        <div className="absolute top-0 bottom-0 w-px bg-red-500/50 z-10" style={{ left: '85%' }}>
+                          <div className="absolute -top-1 -translate-x-1/2 text-[8px] text-red-400 font-mono">NOW</div>
+                        </div>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+
+              {/* Legend */}
+              <div className="flex gap-6 mt-6 text-xs text-muted-foreground justify-end border-t border-white/10 pt-4">
+                <div className="flex items-center gap-2">
+                  <div className="w-3 h-3 rounded-full bg-orange-400" /> Student Tools
+                </div>
+                <div className="flex items-center gap-2">
+                  <div className="w-3 h-3 rounded-full bg-purple-400" /> Teacher Tools
+                </div>
+                <div className="flex items-center gap-2">
+                  <div className="w-3 h-3 rounded-full bg-blue-400" /> Infrastructure
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
 
         <div className="relative">

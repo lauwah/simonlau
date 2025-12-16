@@ -1,5 +1,7 @@
 import { motion } from "framer-motion";
+import { Link } from "wouter";
 import { MessageCircle, PenTool, Settings, Palette, ArrowRight, Cpu, Database, Smartphone } from "lucide-react";
+import { Button } from "@/components/ui/button";
 
 // AI-ECMD Journey Steps
 const ecmdJourney = [
@@ -121,6 +123,19 @@ export default function About() {
               </p>
             </div>
 
+            {/* ECMD Journey Image */}
+            <motion.div
+              initial={{ opacity: 0, scale: 0.95 }}
+              whileInView={{ opacity: 1, scale: 1 }}
+              className="rounded-2xl overflow-hidden border border-white/10"
+            >
+              <img 
+                src="/images/ecmd-journey-concept.png" 
+                alt="AI-ECMD Journey: Engage, Create, Manage, Design" 
+                className="w-full h-auto"
+              />
+            </motion.div>
+
             <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
               {ecmdJourney.map((step, index) => (
                 <motion.div
@@ -141,6 +156,16 @@ export default function About() {
                   )}
                 </motion.div>
               ))}
+            </div>
+
+            {/* Learn More Button */}
+            <div className="text-center pt-4">
+              <Link href="/growth-journey">
+                <Button size="lg" className="gap-2">
+                  Explore the Full Journey
+                  <ArrowRight className="w-4 h-4" />
+                </Button>
+              </Link>
             </div>
           </div>
 
@@ -164,24 +189,33 @@ export default function About() {
               className="glass-panel p-8 md:p-10 rounded-3xl border border-green-500/30 bg-green-950/10 relative overflow-hidden"
             >
               <div className="absolute top-0 right-0 w-48 h-48 bg-green-500/10 rounded-full blur-3xl" />
-              <div className="relative z-10 flex flex-col md:flex-row gap-8 items-start">
-                <div className="flex-shrink-0">
-                  <div className="w-16 h-16 rounded-2xl bg-green-500/20 flex items-center justify-center">
-                    <Database className="w-8 h-8 text-green-400" />
+              <div className="relative z-10">
+                <div className="grid md:grid-cols-2 gap-8 items-center">
+                  <div>
+                    <div className="flex items-center gap-3 mb-4">
+                      <div className="w-12 h-12 rounded-xl bg-green-500/20 flex items-center justify-center">
+                        <Database className="w-6 h-6 text-green-400" />
+                      </div>
+                      <h3 className="text-2xl font-bold text-green-400">eClass PIA for eAdmin & eLearning</h3>
+                    </div>
+                    <p className="text-sm text-green-200/70 mb-4">Comprehensive AI Platform • Unlimited Possibilities</p>
+                    <p className="text-muted-foreground leading-relaxed">
+                      AI integrated into a comprehensive platform that houses all student data. With eClass PIA, AI can develop <strong className="text-white">unlimited possibilities</strong> - from personalized learning paths to intelligent administrative workflows. The combination of eAdmin and eLearning creates a unified ecosystem where AI enhances every aspect of school life.
+                    </p>
+                    <div className="mt-4 flex flex-wrap gap-2">
+                      {["Student Data", "Personalized Learning", "Smart Admin", "Gen Tools"].map((tag) => (
+                        <span key={tag} className="px-3 py-1 text-xs rounded-full bg-green-500/20 text-green-300 border border-green-500/30">
+                          {tag}
+                        </span>
+                      ))}
+                    </div>
                   </div>
-                </div>
-                <div className="flex-1">
-                  <h3 className="text-2xl font-bold text-green-400 mb-2">eClass PIA for eAdmin & eLearning</h3>
-                  <p className="text-sm text-green-200/70 mb-4">Comprehensive AI Platform • Unlimited Possibilities</p>
-                  <p className="text-muted-foreground leading-relaxed">
-                    AI integrated into a comprehensive platform that houses all student data. With eClass PIA, AI can develop <strong className="text-white">unlimited possibilities</strong> - from personalized learning paths to intelligent administrative workflows. The combination of eAdmin and eLearning creates a unified ecosystem where AI enhances every aspect of school life.
-                  </p>
-                  <div className="mt-4 flex flex-wrap gap-2">
-                    {["Student Data", "Personalized Learning", "Smart Admin", "Gen Tools"].map((tag) => (
-                      <span key={tag} className="px-3 py-1 text-xs rounded-full bg-green-500/20 text-green-300 border border-green-500/30">
-                        {tag}
-                      </span>
-                    ))}
+                  <div className="rounded-xl overflow-hidden border border-green-500/20">
+                    <img 
+                      src="/images/eclass-pia-concept.png" 
+                      alt="eClass PIA - AI Education Core" 
+                      className="w-full h-auto"
+                    />
                   </div>
                 </div>
               </div>
@@ -193,24 +227,33 @@ export default function About() {
               className="glass-panel p-8 md:p-10 rounded-3xl border border-cyan-500/30 bg-cyan-950/10 relative overflow-hidden"
             >
               <div className="absolute top-0 right-0 w-48 h-48 bg-cyan-500/10 rounded-full blur-3xl" />
-              <div className="relative z-10 flex flex-col md:flex-row gap-8 items-start">
-                <div className="flex-shrink-0">
-                  <div className="w-16 h-16 rounded-2xl bg-cyan-500/20 flex items-center justify-center">
-                    <Cpu className="w-8 h-8 text-cyan-400" />
+              <div className="relative z-10">
+                <div className="grid md:grid-cols-2 gap-8 items-center">
+                  <div className="order-2 md:order-1 rounded-xl overflow-hidden border border-cyan-500/20">
+                    <img 
+                      src="/images/byoaid-concept.png" 
+                      alt="Bring Your Own AI Device - Mac Studio and MacBook" 
+                      className="w-full h-auto"
+                    />
                   </div>
-                </div>
-                <div className="flex-1">
-                  <h3 className="text-2xl font-bold text-cyan-400 mb-2">Bring Your Own AI Device</h3>
-                  <p className="text-sm text-cyan-200/70 mb-4">Pave@MacStudio • Estha@Mac • Future of Personal AI</p>
-                  <p className="text-muted-foreground leading-relaxed">
-                    We are pioneering the concept of <strong className="text-white">Bring Your Own AI Device</strong>. With Pave running on Mac Studio and Estha.ai on Mac, we demonstrate that powerful AI experiences can be delivered through personal, on-premise devices. This approach ensures privacy, reduces latency, and empowers users to have their own AI companion.
-                  </p>
-                  <div className="mt-4 flex flex-wrap gap-2">
-                    {["On-premise AI", "Privacy First", "Personal AI", "Mac Studio"].map((tag) => (
-                      <span key={tag} className="px-3 py-1 text-xs rounded-full bg-cyan-500/20 text-cyan-300 border border-cyan-500/30">
-                        {tag}
-                      </span>
-                    ))}
+                  <div className="order-1 md:order-2">
+                    <div className="flex items-center gap-3 mb-4">
+                      <div className="w-12 h-12 rounded-xl bg-cyan-500/20 flex items-center justify-center">
+                        <Cpu className="w-6 h-6 text-cyan-400" />
+                      </div>
+                      <h3 className="text-2xl font-bold text-cyan-400">Bring Your Own AI Device</h3>
+                    </div>
+                    <p className="text-sm text-cyan-200/70 mb-4">Pave@MacStudio • Estha@Mac • Future of Personal AI</p>
+                    <p className="text-muted-foreground leading-relaxed">
+                      We are pioneering the concept of <strong className="text-white">Bring Your Own AI Device</strong>. With Pave running on Mac Studio and Estha.ai on Mac, we demonstrate that powerful AI experiences can be delivered through personal, on-premise devices. This approach ensures privacy, reduces latency, and empowers users to have their own AI companion.
+                    </p>
+                    <div className="mt-4 flex flex-wrap gap-2">
+                      {["On-premise AI", "Privacy First", "Personal AI", "Mac Studio"].map((tag) => (
+                        <span key={tag} className="px-3 py-1 text-xs rounded-full bg-cyan-500/20 text-cyan-300 border border-cyan-500/30">
+                          {tag}
+                        </span>
+                      ))}
+                    </div>
                   </div>
                 </div>
               </div>
@@ -222,24 +265,41 @@ export default function About() {
               className="glass-panel p-8 md:p-10 rounded-3xl border border-purple-500/30 bg-purple-950/10 relative overflow-hidden"
             >
               <div className="absolute top-0 right-0 w-48 h-48 bg-purple-500/10 rounded-full blur-3xl" />
-              <div className="relative z-10 flex flex-col md:flex-row gap-8 items-start">
-                <div className="flex-shrink-0">
-                  <div className="w-16 h-16 rounded-2xl bg-purple-500/20 flex items-center justify-center">
-                    <Smartphone className="w-8 h-8 text-purple-400" />
+              <div className="relative z-10">
+                <div className="grid md:grid-cols-2 gap-8 items-center">
+                  <div>
+                    <div className="flex items-center gap-3 mb-4">
+                      <div className="w-12 h-12 rounded-xl bg-purple-500/20 flex items-center justify-center">
+                        <Smartphone className="w-6 h-6 text-purple-400" />
+                      </div>
+                      <h3 className="text-2xl font-bold text-purple-400">AI-ECMD Journey Framework</h3>
+                    </div>
+                    <p className="text-sm text-purple-200/70 mb-4">Engage • Create • Manage • Design</p>
+                    <p className="text-muted-foreground leading-relaxed">
+                      Our AI-ECMD framework provides a clear progression path for AI literacy. Starting with <strong className="text-white">Engage</strong> (learning to interact), moving to <strong className="text-white">Create</strong> (using AI to build), then <strong className="text-white">Manage</strong> (directing AI responsibly), and finally <strong className="text-white">Design</strong> (creating new AI experiences). This journey ensures everyone can find their place in the AI era.
+                    </p>
+                    <div className="mt-4 flex flex-wrap gap-2">
+                      {["問 Engage", "用 Create", "管 Manage", "造 Design"].map((tag) => (
+                        <span key={tag} className="px-3 py-1 text-xs rounded-full bg-purple-500/20 text-purple-300 border border-purple-500/30">
+                          {tag}
+                        </span>
+                      ))}
+                    </div>
+                    <div className="mt-6">
+                      <Link href="/growth-journey">
+                        <Button variant="outline" className="gap-2 border-purple-500/30 hover:bg-purple-500/10">
+                          View Full Journey
+                          <ArrowRight className="w-4 h-4" />
+                        </Button>
+                      </Link>
+                    </div>
                   </div>
-                </div>
-                <div className="flex-1">
-                  <h3 className="text-2xl font-bold text-purple-400 mb-2">AI-ECMD Journey Framework</h3>
-                  <p className="text-sm text-purple-200/70 mb-4">Engage • Create • Manage • Design</p>
-                  <p className="text-muted-foreground leading-relaxed">
-                    Our AI-ECMD framework provides a clear progression path for AI literacy. Starting with <strong className="text-white">Engage</strong> (learning to interact), moving to <strong className="text-white">Create</strong> (using AI to build), then <strong className="text-white">Manage</strong> (directing AI responsibly), and finally <strong className="text-white">Design</strong> (creating new AI experiences). This journey ensures everyone can find their place in the AI era.
-                  </p>
-                  <div className="mt-4 flex flex-wrap gap-2">
-                    {["問 Engage", "用 Create", "管 Manage", "造 Design"].map((tag) => (
-                      <span key={tag} className="px-3 py-1 text-xs rounded-full bg-purple-500/20 text-purple-300 border border-purple-500/30">
-                        {tag}
-                      </span>
-                    ))}
+                  <div className="rounded-xl overflow-hidden border border-purple-500/20">
+                    <img 
+                      src="/images/ecmd-journey-concept.png" 
+                      alt="AI-ECMD Journey Framework" 
+                      className="w-full h-auto"
+                    />
                   </div>
                 </div>
               </div>

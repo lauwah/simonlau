@@ -10,3 +10,6 @@
 - [x] Add eClass PIA for eAdmin and eLearning section
 - [x] Add Bring Your Own AI Device vision (Pave@MacStudio, Estha@Mac)
 - [x] Add AI-ECMD Journey concept explanation
+
+- [x] Generate visual images for three core concepts on About page
+- [x] Add "Learn More" button linking to Growth Journey page in AI-ECMD section

@@ -10,7 +10,7 @@ const programs = [
     nameEn: "AI for ALL Subjects",
     circular: "EDBCM 221/2025",
     funding: "HK$500,000",
-    period: "至 2027/28 學年",
+    period: "至27/28學年",
     deadline: "2026年2月28日",
     target: "公帑資助中小學",
     pdfUrl: "https://applications.edb.gov.hk/circular/upload/EDBCM/EDBCM25221C.pdf",
@@ -40,7 +40,7 @@ const programs = [
     nameEn: "AI for Science",
     circular: "EDBCM 227/2024",
     funding: "HK$100,000",
-    period: "至 2026/27 學年",
+    period: "至26/27學年",
     deadline: "經已截止報名",
     target: "公帑資助中學（初中科學科）",
     pdfUrl: "https://www.edb.gov.hk/attachment/tc/curriculum-development/kla/science-edu/ai-for-sci/EDBCM24227_TC.pdf",
@@ -235,8 +235,7 @@ export default function FundingPrograms() {
               UCC AI Blueprint <span className="text-primary">如何回應計劃要求</span>
             </h2>
             <p className="text-muted-foreground max-w-2xl mx-auto">
-              我們的 AI Ecosystem Blueprint 不僅符合政府撥款計劃的所有要求，
-              更提供系統化的框架和工具，讓學校能夠超越基本要求，實現真正的 AI 賦能教育。
+              UCC AI Ecosystem Blueprint為學校提供系統化的框架和工具，以實現真正的AI賦能教育。
             </p>
           </div>
 
@@ -281,16 +280,16 @@ export default function FundingPrograms() {
           className="text-center space-y-8"
         >
           <h2 className="text-3xl font-display font-bold">
-            UCC Blueprint 的<span className="text-primary">獨特優勢</span>
+            UCC Blueprint 的<span className="text-primary">特點</span>
           </h2>
           
           <div className="grid md:grid-cols-5 gap-4">
             {[
-              { title: "系統化框架", desc: "AI-ECMD Journey 提供結構化進程" },
+              { title: "系統化框架", desc: "AI-ECMD成長旅程" },
               { title: "雙支柱策略", desc: "學生與教師同步賦能" },
               { title: "私隱優先", desc: "On-premise LLM 確保數據安全" },
               { title: "綜合整合", desc: "eClass PIA 連接行政與教學" },
-              { title: "未來就緒", desc: "BYOAID 願景引領發展" }
+              { title: "未來就緒", desc: "BYOAID願景" }
             ].map((item, index) => (
               <motion.div
                 key={index}

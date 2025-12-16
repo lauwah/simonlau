@@ -168,7 +168,11 @@ const hotspots: Hotspot[] = [
       "Tool: AI Workspace",
       "Launch: Sept 2025"
     ],
-    tags: ["Efficiency", "Management", "Sept 2025"]
+    tags: ["Efficiency", "Management", "Sept 2025"],
+    link: {
+      text: "Visit Kuse.ai",
+      url: "https://kuse.ai/"
+    }
   },
   {
     id: "teacher-experience",
@@ -188,8 +192,8 @@ const hotspots: Hotspot[] = [
     ],
     tags: ["Design", "Persona", "On-premise", "Mac App", "April 2025"],
     link: {
-      text: "Download Mac App",
-      url: "https://mac.estha.ai/"
+      text: "Visit Estha.ai",
+      url: "https://estha.ai/"
     }
   },
   {
@@ -207,7 +211,11 @@ const hotspots: Hotspot[] = [
       "Tool: Assessment Chain",
       "Launch: Oct 2025"
     ],
-    tags: ["Assessment", "Engage", "Oct 2025"]
+    tags: ["Assessment", "Engage", "Oct 2025"],
+    link: {
+      text: "Visit Exampedite",
+      url: "https://www.instagram.com/exampedite.ai/"
+    }
   },
   {
     id: "teacher-research",

@@ -29,3 +29,5 @@
 - [x] Replace AI-ECMD Journey Framework image on About page with calligraphy style ECMD image
 
 - [x] Add ECMD stage labels to tools on Blueprint page
+
+- [x] Unify all tool card formats to "Function + Powered by Platform" style

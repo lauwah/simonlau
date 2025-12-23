@@ -7,34 +7,34 @@ import InteractiveBlueprint from "@/components/InteractiveBlueprint";
 const studentPillar = [
   {
     level: "Foundation (All Students)",
-    title: "AI English Platform",
-    subtitle: "Create: Vocab Builder",
+    title: "School AI English Platform",
+    subtitle: "Powered by AI English Platform",
     color: "from-cyan-500 to-blue-500",
-    description: "Building the vocabulary foundation for AI interaction.",
+    description: "Building vocabulary foundation for AI interaction.",
     ecmdStages: ["C"]
   },
   {
     level: "Junior Forms",
-    title: "Pave Core (On-premise)",
-    subtitle: "Engage: Student-Led Learning",
+    title: "Student-Led Learning Experience",
+    subtitle: "Powered by PaveCore (On-premise Mac Studio)",
     color: "from-blue-500 to-indigo-500",
     description: "Engaging students with safe, on-premise AI tools.",
     ecmdStages: ["E"]
   },
   {
     level: "Literacy (Selected)",
-    title: "LexStory (Media Literacy)",
-    subtitle: "Engage & Create: Visual Storytelling",
+    title: "Media Literacy throughout Storytelling",
+    subtitle: "Powered by LexStory",
     color: "from-indigo-500 to-orange-400",
     description: "Developing media literacy through visual storytelling.",
     ecmdStages: ["E", "C"]
   },
   {
     level: "Senior/Advanced",
-    title: "Pave Vibestudio",
-    subtitle: "Design: Build without Limits",
+    title: "Build without Limits",
+    subtitle: "Powered by Pave Vibestudio",
     color: "from-orange-400 to-orange-600",
-    description: "Advanced app design and creation without limits.",
+    description: "App design through Vibe coding.",
     ecmdStages: ["D"]
   }
 ];
@@ -42,32 +42,32 @@ const studentPillar = [
 const teacherPillar = [
   {
     level: "Efficiency",
-    title: "Kuse.ai (AI Workspace)",
-    subtitle: "Create & Manage",
+    title: "Engage and Create in AI Workspace",
+    subtitle: "via Kuse.ai Platform",
     color: "from-purple-400 to-purple-600",
     description: "Streamlining workflows with AI workspaces.",
     ecmdStages: ["C", "M"]
   },
   {
     level: "Experience Design",
-    title: "Estha.ai (Persona Experience)",
-    subtitle: "Create & Design",
+    title: "Create and Design Persona Experience",
+    subtitle: "Powered by Estha.ai",
     color: "from-purple-600 to-fuchsia-600",
     description: "Designing personalized learning experiences.",
     ecmdStages: ["C", "D"]
   },
   {
     level: "Assessment",
-    title: "Exampedite (Assessment Chain)",
-    subtitle: "Engage & Create",
+    title: "Create and Manage for Assessment Chain",
+    subtitle: "via Exampedite Ai Platform",
     color: "from-fuchsia-600 to-pink-600",
     description: "Revolutionizing assessment with AI chains.",
     ecmdStages: ["E", "C"]
   },
   {
     level: "High-End Research",
-    title: "Google Gemini Enterprise",
-    subtitle: "Deep Research & Design",
+    title: "Deep Research and Design with AI",
+    subtitle: "Powered by Google Gemini Enterprise",
     color: "from-pink-600 to-rose-600",
     description: "Conducting deep research with enterprise-grade AI.",
     ecmdStages: ["D"]

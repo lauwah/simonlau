@@ -25,3 +25,5 @@
 - [x] Add PDF download links for both funding programs
 
 - [x] Replace Blueprint image with new 3D visualization
+
+- [x] Replace AI-ECMD Journey Framework image on About page with calligraphy style ECMD image

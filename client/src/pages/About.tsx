@@ -283,7 +283,7 @@ export default function About() {
                   </div>
                   <div className="rounded-xl overflow-hidden border border-purple-500/20">
                     <img 
-                      src="/images/ecmd-journey-concept.png" 
+                      src="/images/ecmd-calligraphy.jpg" 
                       alt="AI-ECMD Journey Framework" 
                       className="w-full h-auto"
                     />

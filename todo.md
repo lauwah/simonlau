@@ -23,3 +23,5 @@
 - [x] Add link to the new page in Resources section
 
 - [x] Add PDF download links for both funding programs
+
+- [x] Replace Blueprint image with new 3D visualization

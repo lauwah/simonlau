@@ -24,6 +24,7 @@ export default function Footer() {
         <div>
           <h4 className="font-medium mb-4">Resources</h4>
           <ul className="space-y-2 text-sm text-muted-foreground">
+            <li><a href="https://rootedgame-8eyfhlak.manus.space/" target="_blank" rel="noopener noreferrer" className="hover:text-primary transition-colors">AI Vocab Platform</a></li>
             <li><a href="https://ai-lauwah.base44.app/" target="_blank" rel="noopener noreferrer" className="hover:text-primary transition-colors">AI Usage</a></li>
             <li><Link href="/funding" className="hover:text-primary transition-colors">政府撥款計劃</Link></li>
           </ul>

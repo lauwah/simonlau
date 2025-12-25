@@ -33,3 +33,5 @@
 - [x] Unify all tool card formats to "Function + Powered by Platform" style
 
 - [x] Add AI Vocab Platform link to Resources section on About page
+
+- [x] Add AI Vocab Platform link to Footer Resources section on all pages

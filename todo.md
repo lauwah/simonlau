@@ -31,3 +31,5 @@
 - [x] Add ECMD stage labels to tools on Blueprint page
 
 - [x] Unify all tool card formats to "Function + Powered by Platform" style
+
+- [x] Add AI Vocab Platform link to Resources section on About page

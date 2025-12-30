@@ -41,3 +41,6 @@
 
 - [x] Create Digital Education Policy page with EDB policy highlights
 - [x] Add link to Digital Education Policy page in Resources section
+
+- [x] 在數字教育政策頁面添加「展望未來」區塊（包含三大重點：自評循環、教師培訓、AI融入教學設計）
+- [x] 在數字教育政策頁面添加「提升學生的數字素養」區塊（包含三大方向：融入課程、多元學習內容、九個學習範疇）

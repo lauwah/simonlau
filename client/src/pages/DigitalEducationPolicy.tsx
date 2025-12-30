@@ -1,4 +1,4 @@
-import { ExternalLink, Target, Users, Lightbulb, Network } from "lucide-react";
+import { ExternalLink, Target, Users, Lightbulb, Network, TrendingUp, BookOpen, Globe, Shield } from "lucide-react";
 
 export default function DigitalEducationPolicy() {
   const policyDirections = [
@@ -272,6 +272,121 @@ export default function DigitalEducationPolicy() {
         </div>
       </section>
 
+      {/* Future Outlook - Building on Current Foundation */}
+      <section className="py-16">
+        <div className="container">
+          <div className="text-center mb-12">
+            <h2 className="text-3xl font-display font-bold mb-4">
+              <span className="text-primary">展望未來</span>
+            </h2>
+            <p className="text-muted-foreground max-w-2xl mx-auto">
+              建基於目前學校運用數字工具以提升學與教的基礎上
+            </p>
+          </div>
+
+          <div className="grid md:grid-cols-3 gap-6 max-w-5xl mx-auto">
+            <div className="bg-card border rounded-xl p-6 space-y-4 hover:shadow-lg transition-shadow">
+              <div className="p-3 rounded-lg bg-primary/10 w-fit">
+                <TrendingUp className="w-6 h-6 text-primary" />
+              </div>
+              <h3 className="text-lg font-semibold">逐步將數字教育融入自評循環</h3>
+              <p className="text-sm text-muted-foreground leading-relaxed">
+                配合國家及香港推展數字教育和發展創新科技的政策方向,將數字教育納入學校自我評估體系,持續優化教學效能。
+              </p>
+            </div>
+
+            <div className="bg-card border rounded-xl p-6 space-y-4 hover:shadow-lg transition-shadow">
+              <div className="p-3 rounded-lg bg-pink-500/10 w-fit">
+                <Users className="w-6 h-6 text-pink-500" />
+              </div>
+              <h3 className="text-lg font-semibold">加強規劃教師專業培訓</h3>
+              <p className="text-sm text-muted-foreground leading-relaxed">
+                為教師提供系統性的數字教育及人工智能應用培訓,確保教師具備運用創新科技輔助教學的能力。
+              </p>
+            </div>
+
+            <div className="bg-card border rounded-xl p-6 space-y-4 hover:shadow-lg transition-shadow">
+              <div className="p-3 rounded-lg bg-cyan-500/10 w-fit">
+                <Lightbulb className="w-6 h-6 text-cyan-500" />
+              </div>
+              <h3 className="text-lg font-semibold">深化教學設計的革新</h3>
+              <p className="text-sm text-muted-foreground leading-relaxed">
+                通過融入人工智能技術,深化教學設計的革新,更有效地反饋學、教、評,持續提升學與教的成效。
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Digital Literacy for Students */}
+      <section className="py-16 bg-muted/30">
+        <div className="container">
+          <div className="text-center mb-12">
+            <h2 className="text-3xl font-display font-bold mb-4">
+              提升學生的<span className="text-primary">數字素養</span>
+            </h2>
+            <p className="text-muted-foreground max-w-2xl mx-auto">
+              為裝備學生更好地應對人工智能迅速發展的時代
+            </p>
+          </div>
+
+          <div className="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+            {/* Integration into Curriculum */}
+            <div className="bg-card border rounded-xl p-6 space-y-4">
+              <div className="p-3 rounded-lg bg-green-500/10 w-fit">
+                <BookOpen className="w-6 h-6 text-green-500" />
+              </div>
+              <h3 className="text-xl font-bold">融入課程</h3>
+              <p className="text-sm text-muted-foreground leading-relaxed">
+                學校多能參考《香港學生資訊素養》學習架構（2024）,於校本電腦課、圖書課或其他活動中加入相關的學習元素。
+              </p>
+              <div className="pt-2 text-xs text-muted-foreground">
+                參考：《香港學生資訊素養》學習架構（2024）
+              </div>
+            </div>
+
+            {/* Diverse Learning Content */}
+            <div className="bg-card border rounded-xl p-6 space-y-4">
+              <div className="p-3 rounded-lg bg-blue-500/10 w-fit">
+                <Globe className="w-6 h-6 text-blue-500" />
+              </div>
+              <h3 className="text-xl font-bold">多元學習內容</h3>
+              <p className="text-sm text-muted-foreground mb-3">
+                學習內容多元化,主要涵蓋：
+              </p>
+              <ul className="space-y-2 text-sm text-muted-foreground">
+                <li className="flex items-start gap-2">
+                  <span className="text-primary mt-1">•</span>
+                  <span>辨別資訊真偽</span>
+                </li>
+                <li className="flex items-start gap-2">
+                  <span className="text-primary mt-1">•</span>
+                  <span>認識知識產權</span>
+                </li>
+                <li className="flex items-start gap-2">
+                  <span className="text-primary mt-1">•</span>
+                  <span>保護個人私隱的重要性</span>
+                </li>
+              </ul>
+            </div>
+
+            {/* AI Era Preparation */}
+            <div className="bg-card border rounded-xl p-6 space-y-4">
+              <div className="p-3 rounded-lg bg-orange-500/10 w-fit">
+                <Shield className="w-6 h-6 text-orange-500" />
+              </div>
+              <h3 className="text-xl font-bold">應對AI時代</h3>
+              <p className="text-sm text-muted-foreground leading-relaxed">
+                學校課程可進一步涵蓋資訊素養教育的<strong className="text-foreground">九個學習範疇</strong>,不同科目亦可參考學習架構的相關文件和教育局發展的學與教資源,協力推動資訊素養教育。
+              </p>
+              <div className="pt-2 text-xs text-muted-foreground">
+                *範疇9：認識應用新興和先進資訊科技時所衍生的道德議題
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* Call to Action */}
       <section className="py-16">
         <div className="container">
@@ -280,7 +395,7 @@ export default function DigitalEducationPolicy() {
               2026年展望
             </h2>
             <p className="text-muted-foreground">
-              教育局將發表中小學數字教育發展藍圖，訂定推展數字教育的策略方案，包括優化中小學銜接的資訊和創新科技教育課程，以及訂定「人工智能素養」學習架構。
+              教育局將發表中小學數字教育發展藍圖,訂定推展數字教育的策略方案,包括優化中小學銜接的資訊和創新科技教育課程,以及訂定「人工智能素養」學習架構。
             </p>
             <div className="flex flex-wrap justify-center gap-4 pt-4">
               <a

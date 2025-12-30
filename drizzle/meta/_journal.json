@@ -8,6 +8,13 @@
       "when": 1765859232266,
       "tag": "0000_empty_the_hand",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "5",
+      "when": 1767099473329,
+      "tag": "0001_early_lenny_balinger",
+      "breakpoints": true
     }
   ]
 }

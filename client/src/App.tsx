@@ -11,6 +11,8 @@ import GrowthJourney from "./pages/GrowthJourney";
 import About from "./pages/About";
 import FundingPrograms from "./pages/FundingPrograms";
 import DigitalEducationPolicy from "./pages/DigitalEducationPolicy";
+import TeacherSurvey from "./pages/TeacherSurvey";
+import SurveyAdmin from "./pages/SurveyAdmin";
 import { useEffect } from "react";
 function Router() {
   const [location] = useLocation();
@@ -36,6 +38,12 @@ function Router() {
       case "/digital-education-policy":
         document.title = "Digital Education Policy | " + baseTitle;
         break;
+      case "/teacher-survey":
+        document.title = "Teacher AI Survey | " + baseTitle;
+        break;
+      case "/survey-admin":
+        document.title = "Survey Admin | " + baseTitle;
+        break;
       default:
         document.title = baseTitle;
     }
@@ -50,6 +58,8 @@ function Router() {
         <Route path="/about" component={About} />
         <Route path="/funding" component={FundingPrograms} />
         <Route path="/digital-education-policy" component={DigitalEducationPolicy} />
+        <Route path="/teacher-survey" component={TeacherSurvey} />
+        <Route path="/survey-admin" component={SurveyAdmin} />
         <Route component={NotFound} />
       </Switch>
     </Layout>

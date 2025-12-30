@@ -9,7 +9,8 @@ import { Textarea } from "@/components/ui/textarea";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { Progress } from "@/components/ui/progress";
 import { toast } from "sonner";
-import { Loader2, CheckCircle2, AlertCircle } from "lucide-react";
+import { Loader2, CheckCircle2, AlertCircle, Award, Sparkles } from "lucide-react";
+import { Skeleton } from "@/components/ui/skeleton";
 import { getLoginUrl } from "@/const";
 
 const TOTAL_STEPS = 7;
@@ -18,6 +19,8 @@ export default function TeacherSurvey() {
   const { user, loading: authLoading, isAuthenticated } = useAuth();
   const [currentStep, setCurrentStep] = useState(1);
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [lastSavedTime, setLastSavedTime] = useState<Date | null>(null);
+  const [showSaveIndicator, setShowSaveIndicator] = useState(false);
 
   // Check authorization
   const { data: authCheck, isLoading: checkingAuth } = trpc.survey.checkAuthorization.useQuery(
@@ -146,6 +149,7 @@ export default function TeacherSurvey() {
         status: "draft",
       });
 
+      setLastSavedTime(new Date());
       toast.success("草稿已儲存");
       return result.surveyId;
     } catch (error) {
@@ -221,11 +225,39 @@ export default function TeacherSurvey() {
     });
   };
 
-  // Render loading state
+  // Auto-save indicator
+  useEffect(() => {
+    if (lastSavedTime) {
+      setShowSaveIndicator(true);
+      const timer = setTimeout(() => setShowSaveIndicator(false), 2000);
+      return () => clearTimeout(timer);
+    }
+  }, [lastSavedTime]);
+
+  // Render loading state with skeleton
   if (authLoading || checkingAuth || loadingSurvey) {
     return (
-      <div className="min-h-screen flex items-center justify-center">
-        <Loader2 className="w-8 h-8 animate-spin text-primary" />
+      <div className="min-h-screen bg-gradient-to-b from-background to-muted/20 py-12">
+        <div className="container max-w-4xl">
+          <div className="mb-8 space-y-4">
+            <Skeleton className="h-10 w-64" />
+            <Skeleton className="h-6 w-96" />
+          </div>
+          <Card className="p-8">
+            <div className="space-y-6">
+              <Skeleton className="h-8 w-48" />
+              <div className="space-y-4">
+                <Skeleton className="h-12 w-full" />
+                <Skeleton className="h-12 w-full" />
+                <Skeleton className="h-12 w-3/4" />
+              </div>
+              <div className="flex justify-between pt-4">
+                <Skeleton className="h-10 w-24" />
+                <Skeleton className="h-10 w-24" />
+              </div>
+            </div>
+          </Card>
+        </div>
       </div>
     );
   }
@@ -266,19 +298,84 @@ export default function TeacherSurvey() {
     );
   }
 
-  // Render success page
+  // Render success page with ECMD badge
   if (currentStep > TOTAL_STEPS) {
+    const stageColors = {
+      E: "from-yellow-500 to-orange-500",
+      C: "from-pink-500 to-rose-500",
+      M: "from-cyan-500 to-blue-500",
+      D: "from-purple-500 to-indigo-500",
+    };
+
+    const stageNames = {
+      E: "Engage（探索）",
+      C: "Create（應用）",
+      M: "Manage（管理）",
+      D: "Design（創造）",
+    };
+
+    const stageDescriptions = {
+      E: "您正在積極探索 AI 工具的基本功能，建議多參加培訓工作坊。",
+      C: "您已能熟練使用 AI 工具輔助教學，建議嘗試更多創新應用。",
+      M: "您能有效管理和評估 AI 在教學中的使用，建議指導其他教師。",
+      D: "您已達到創新設計階段，建議分享您的教學設計給教師社群。",
+    };
+
     return (
-      <div className="min-h-screen flex items-center justify-center bg-gradient-to-b from-background to-muted/20">
-        <Card className="p-8 max-w-md text-center space-y-4">
-          <CheckCircle2 className="w-16 h-16 text-green-500 mx-auto" />
-          <h2 className="text-3xl font-bold">提交成功！</h2>
-          <p className="text-muted-foreground">
-            感謝您完成 UCC AI 應用問卷。您的回應將幫助學校更好地規劃 AI 教育發展。
-          </p>
-          <Button onClick={() => window.location.href = "/"}>
-            返回首頁
-          </Button>
+      <div className="min-h-screen flex items-center justify-center bg-gradient-to-b from-background to-muted/20 py-12">
+        <Card className="p-10 max-w-2xl text-center space-y-6">
+          <div className="relative">
+            <div className="absolute inset-0 flex items-center justify-center">
+              <Sparkles className="w-32 h-32 text-primary/20 animate-pulse" />
+            </div>
+            <CheckCircle2 className="w-20 h-20 text-green-500 mx-auto relative z-10" />
+          </div>
+
+          <div>
+            <h2 className="text-4xl font-display font-bold mb-2">
+              提交成功！
+            </h2>
+            <p className="text-muted-foreground">
+              感謝您完成 UCC AI 應用問卷
+            </p>
+          </div>
+
+          {formData.ecmdStage && (
+            <div className="bg-muted/50 rounded-xl p-6 space-y-4">
+              <div className="flex items-center justify-center gap-3">
+                <Award className="w-8 h-8 text-primary" />
+                <h3 className="text-2xl font-bold">您的 AI 成長階段</h3>
+              </div>
+
+              <div className={`inline-flex items-center justify-center px-8 py-4 rounded-full bg-gradient-to-r ${stageColors[formData.ecmdStage]} text-white font-bold text-2xl shadow-lg`}>
+                {formData.ecmdStage} 階段
+              </div>
+
+              <p className="text-xl font-semibold">
+                {stageNames[formData.ecmdStage]}
+              </p>
+
+              <p className="text-muted-foreground max-w-md mx-auto">
+                {stageDescriptions[formData.ecmdStage]}
+              </p>
+            </div>
+          )}
+
+          <div className="bg-primary/5 rounded-lg p-4 text-sm text-muted-foreground">
+            <p>
+              您的回應將幫助學校更好地規劃 AI 教育發展方向，
+              並為您提供更針對性的培訓和支援。
+            </p>
+          </div>
+
+          <div className="flex gap-3 justify-center pt-4">
+            <Button variant="outline" onClick={() => window.location.href = "/growth-journey"}>
+              查看 ECMD 成長旅程
+            </Button>
+            <Button onClick={() => window.location.href = "/"}>
+              返回首頁
+            </Button>
+          </div>
         </Card>
       </div>
     );
@@ -303,7 +400,15 @@ export default function TeacherSurvey() {
         <div className="mb-8">
           <div className="flex justify-between text-sm text-muted-foreground mb-2">
             <span>步驟 {currentStep} / {TOTAL_STEPS}</span>
-            <span>{Math.round(progress)}%</span>
+            <div className="flex items-center gap-2">
+              {showSaveIndicator && lastSavedTime && (
+                <span className="text-green-500 text-xs flex items-center gap-1 animate-in fade-in">
+                  <CheckCircle2 className="w-3 h-3" />
+                  已自動儲存
+                </span>
+              )}
+              <span>{Math.round(progress)}%</span>
+            </div>
           </div>
           <Progress value={progress} className="h-2" />
         </div>

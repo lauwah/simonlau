@@ -1,0 +1,301 @@
+import { ExternalLink, Target, Users, Lightbulb, Network } from "lucide-react";
+
+export default function DigitalEducationPolicy() {
+  const policyDirections = [
+    {
+      icon: Users,
+      title: "提升學生數字素養與技能",
+      description: "讓學生有效並符合道德地運用數字技術，成為負責任的公民及終身學習者。",
+      color: "from-yellow-500/20 to-orange-500/20 border-yellow-500/30"
+    },
+    {
+      icon: Lightbulb,
+      title: "加強數字教育相關的教師專業培訓",
+      description: "推動學校運用創新科技（尤其是人工智能）輔助教學，以鼓勵教學創新，提升學與教效能。",
+      color: "from-pink-500/20 to-rose-500/20 border-pink-500/30"
+    },
+    {
+      icon: Network,
+      title: "優化數字教育基建的配套",
+      description: "建立智能化的學習環境（包括提供智慧教育平台），讓所有學生享有公平地使用數字技術進行學習的機會，同時促進個性化學習，以及優質資源的共享。",
+      color: "from-cyan-500/20 to-blue-500/20 border-cyan-500/30"
+    },
+    {
+      icon: Target,
+      title: "加強與本地、內地或國際創科機構聯繫",
+      description: "增強協同效應，推動數字教育高質量發展。與專上院校及相關界別緊密合作。",
+      color: "from-purple-500/20 to-indigo-500/20 border-purple-500/30"
+    }
+  ];
+
+  const fundingPrograms = [
+    {
+      name: "「智」為學理",
+      amount: "HK$100,000",
+      scope: "初中科學科",
+      participants: "超過220所公帑資助中學",
+      status: "已於2025年6月啟動",
+      description: "於初中科學科試行人工智能輔助教學"
+    },
+    {
+      name: "「智」啟學教",
+      amount: "HK$500,000",
+      scope: "全校跨科目",
+      participants: "所有公營中小學及直資學校",
+      status: "2025/26學年起推行（為期3年）",
+      description: "為學校教育數字化轉型注入人工智能元素作為核心動力",
+      commitment: [
+        "將「發展人工智能賦能教育」項目納入學校發展計劃或周年計劃",
+        "在最少三個科目或課程範疇中推行人工智能輔助教學"
+      ]
+    }
+  ];
+
+  const milestones = [
+    {
+      year: "2025",
+      events: [
+        "1月：成立數字教育策略發展督導委員會",
+        "6月：首辦「數字教育周」，吸引超過24,000人次參加",
+        "6月：發布「電子學習配套計劃」第一批項目成果",
+        "9月：《施政報告》公布優質教育基金預留20億元推進數字教育",
+        "12月：公布「智」啟學教撥款計劃申請詳情"
+      ]
+    },
+    {
+      year: "2026",
+      events: [
+        "發表中小學數字教育發展藍圖",
+        "優化中小學銜接的資訊和創新科技教育課程",
+        "訂定「人工智能素養」學習架構",
+        "發布「電子學習配套計劃」第二批項目成果",
+        "6月21-27日：再度舉辦「數字教育周」"
+      ]
+    }
+  ];
+
+  return (
+    <div className="min-h-screen bg-gradient-to-b from-background via-background to-muted/20">
+      {/* Hero Section */}
+      <section className="relative py-20 overflow-hidden">
+        <div className="absolute inset-0 bg-grid-white/[0.02] bg-[size:50px_50px]" />
+        <div className="absolute inset-0 bg-gradient-to-b from-primary/5 via-transparent to-transparent" />
+        
+        <div className="container relative">
+          <div className="max-w-3xl mx-auto text-center space-y-6">
+            <h1 className="text-4xl md:text-5xl font-display font-bold">
+              香港數字教育政策
+            </h1>
+            <p className="text-xl text-muted-foreground">
+              回顧2025年香港數字教育發展
+            </p>
+            <p className="text-muted-foreground">
+              政府推進中小學數字教育，並透過優質教育基金預留20億元，推進數字教育策略發展，實現各科目教師善用人工智能輔助教學的目標。
+            </p>
+            <a
+              href="https://www.edb.gov.hk/tc/about-edb/press/insiderperspective/insiderperspective20251223.html"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 text-primary hover:underline"
+            >
+              閱讀教育局完整文章
+              <ExternalLink className="w-4 h-4" />
+            </a>
+          </div>
+        </div>
+      </section>
+
+      {/* Four Policy Directions */}
+      <section className="py-16 relative">
+        <div className="container">
+          <div className="text-center mb-12">
+            <h2 className="text-3xl font-display font-bold mb-4">
+              數字教育策略發展督導委員會
+              <span className="text-primary block mt-2">四大重點方向</span>
+            </h2>
+            <p className="text-muted-foreground max-w-2xl mx-auto">
+              自2025年1月成立以來，委員會為推展本港數字教育訂定四個重點和方向
+            </p>
+          </div>
+
+          <div className="grid md:grid-cols-2 gap-6">
+            {policyDirections.map((direction, index) => {
+              const Icon = direction.icon;
+              return (
+                <div
+                  key={index}
+                  className={`relative p-6 rounded-xl border bg-gradient-to-br ${direction.color} backdrop-blur-sm hover:scale-[1.02] transition-transform`}
+                >
+                  <div className="flex items-start gap-4">
+                    <div className="p-3 rounded-lg bg-background/50 backdrop-blur-sm">
+                      <Icon className="w-6 h-6" />
+                    </div>
+                    <div className="flex-1 space-y-2">
+                      <h3 className="text-lg font-semibold">{direction.title}</h3>
+                      <p className="text-sm text-muted-foreground leading-relaxed">
+                        {direction.description}
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* Funding Programs */}
+      <section className="py-16 bg-muted/30">
+        <div className="container">
+          <div className="text-center mb-12">
+            <h2 className="text-3xl font-display font-bold mb-4">
+              重要<span className="text-primary">撥款計劃</span>
+            </h2>
+            <p className="text-muted-foreground max-w-2xl mx-auto">
+              教育局推出多項撥款計劃，支援學校善用人工智能提升學與教效能
+            </p>
+          </div>
+
+          <div className="grid md:grid-cols-2 gap-8 max-w-5xl mx-auto">
+            {fundingPrograms.map((program, index) => (
+              <div
+                key={index}
+                className="bg-card border rounded-xl p-6 space-y-4 hover:shadow-lg transition-shadow"
+              >
+                <div className="flex items-start justify-between">
+                  <h3 className="text-2xl font-bold">{program.name}</h3>
+                  <span className="text-2xl font-bold text-primary">{program.amount}</span>
+                </div>
+                
+                <p className="text-muted-foreground">{program.description}</p>
+                
+                <div className="space-y-2 text-sm">
+                  <div className="flex justify-between">
+                    <span className="text-muted-foreground">適用範圍：</span>
+                    <span className="font-medium">{program.scope}</span>
+                  </div>
+                  <div className="flex justify-between">
+                    <span className="text-muted-foreground">參與學校：</span>
+                    <span className="font-medium">{program.participants}</span>
+                  </div>
+                  <div className="flex justify-between">
+                    <span className="text-muted-foreground">狀態：</span>
+                    <span className="font-medium text-primary">{program.status}</span>
+                  </div>
+                </div>
+
+                {program.commitment && (
+                  <div className="pt-4 border-t space-y-2">
+                    <p className="font-semibold text-sm">學校承諾任務：</p>
+                    <ul className="space-y-1 text-sm text-muted-foreground">
+                      {program.commitment.map((item, i) => (
+                        <li key={i} className="flex items-start gap-2">
+                          <span className="text-primary mt-1">•</span>
+                          <span>{item}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Timeline */}
+      <section className="py-16">
+        <div className="container">
+          <div className="text-center mb-12">
+            <h2 className="text-3xl font-display font-bold mb-4">
+              重要<span className="text-primary">里程碑</span>
+            </h2>
+            <p className="text-muted-foreground max-w-2xl mx-auto">
+              香港數字教育發展的關鍵時刻
+            </p>
+          </div>
+
+          <div className="max-w-3xl mx-auto space-y-8">
+            {milestones.map((milestone, index) => (
+              <div key={index} className="relative pl-8 border-l-2 border-primary/30">
+                <div className="absolute -left-3 top-0 w-6 h-6 rounded-full bg-primary flex items-center justify-center text-xs font-bold text-primary-foreground">
+                  {milestone.year.slice(-2)}
+                </div>
+                <div className="pb-8">
+                  <h3 className="text-xl font-bold mb-4">{milestone.year}年</h3>
+                  <ul className="space-y-3">
+                    {milestone.events.map((event, i) => (
+                      <li key={i} className="flex items-start gap-3 text-muted-foreground">
+                        <span className="text-primary mt-1">▸</span>
+                        <span>{event}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Key Initiatives */}
+      <section className="py-16 bg-muted/30">
+        <div className="container">
+          <div className="text-center mb-12">
+            <h2 className="text-3xl font-display font-bold mb-4">
+              其他<span className="text-primary">重要措施</span>
+            </h2>
+          </div>
+
+          <div className="grid md:grid-cols-3 gap-6 max-w-5xl mx-auto">
+            <div className="bg-card border rounded-xl p-6 space-y-3">
+              <h3 className="text-lg font-semibold">電子學習配套計劃</h3>
+              <p className="text-sm text-muted-foreground">
+                第一批項目成果已於2025年6月發布，包括基於人工智能的英語教與學系統、21世紀學與教智能系統等。
+              </p>
+            </div>
+
+            <div className="bg-card border rounded-xl p-6 space-y-3">
+              <h3 className="text-lg font-semibold">數字教育周</h3>
+              <p className="text-sm text-muted-foreground">
+                首次於2025年6月30日至7月7日舉辦，兩大旗艦活動共吸引超過24,000人次參加，廣受好評。
+              </p>
+            </div>
+
+            <div className="bg-card border rounded-xl p-6 space-y-3">
+              <h3 className="text-lg font-semibold">多方協作推動創新</h3>
+              <p className="text-sm text-muted-foreground">
+                多個校長會、辦學團體、科技企業、大學及慈善基金與政府攜手推動數字教育，增強協同效應。
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Call to Action */}
+      <section className="py-16">
+        <div className="container">
+          <div className="max-w-3xl mx-auto text-center space-y-6 p-8 rounded-2xl bg-gradient-to-br from-primary/10 via-primary/5 to-transparent border border-primary/20">
+            <h2 className="text-2xl font-display font-bold">
+              2026年展望
+            </h2>
+            <p className="text-muted-foreground">
+              教育局將發表中小學數字教育發展藍圖，訂定推展數字教育的策略方案，包括優化中小學銜接的資訊和創新科技教育課程，以及訂定「人工智能素養」學習架構。
+            </p>
+            <div className="flex flex-wrap justify-center gap-4 pt-4">
+              <a
+                href="https://www.edb.gov.hk/tc/about-edb/press/insiderperspective/insiderperspective20251223.html"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-primary text-primary-foreground hover:bg-primary/90 transition-colors"
+              >
+                閱讀完整政策文章
+                <ExternalLink className="w-4 h-4" />
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  );
+}

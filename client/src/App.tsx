@@ -10,6 +10,7 @@ import Blueprint from "./pages/Blueprint";
 import GrowthJourney from "./pages/GrowthJourney";
 import About from "./pages/About";
 import FundingPrograms from "./pages/FundingPrograms";
+import DigitalEducationPolicy from "./pages/DigitalEducationPolicy";
 import { useEffect } from "react";
 function Router() {
   const [location] = useLocation();
@@ -32,6 +33,9 @@ function Router() {
       case "/funding":
         document.title = "Funding Programs | " + baseTitle;
         break;
+      case "/digital-education-policy":
+        document.title = "Digital Education Policy | " + baseTitle;
+        break;
       default:
         document.title = baseTitle;
     }
@@ -45,6 +49,7 @@ function Router() {
         <Route path="/growth-journey" component={GrowthJourney} />
         <Route path="/about" component={About} />
         <Route path="/funding" component={FundingPrograms} />
+        <Route path="/digital-education-policy" component={DigitalEducationPolicy} />
         <Route component={NotFound} />
       </Switch>
     </Layout>

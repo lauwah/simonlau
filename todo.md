@@ -35,3 +35,9 @@
 - [x] Add AI Vocab Platform link to Resources section on About page
 
 - [x] Add AI Vocab Platform link to Footer Resources section on all pages
+
+- [x] Analyze EDB AI Education article and compare with UCC AI Blueprint
+- [x] Create comparison report showing alignment with government policy
+
+- [x] Create Digital Education Policy page with EDB policy highlights
+- [x] Add link to Digital Education Policy page in Resources section

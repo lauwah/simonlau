@@ -427,7 +427,7 @@ export default function TeacherSurvey() {
                       任教科目（可多選）
                     </Label>
                     <div className="grid grid-cols-2 gap-3">
-                      {["中文", "英文", "數學", "科學", "通識/公民", "電腦/資訊科技", "其他"].map(subject => (
+                      {["中文", "英文", "數學", "公民", "理科", "STEAM", "ICT", "人文學科", "聖經", "音體美", "經濟", "普通話"].map(subject => (
                         <div key={subject} className="flex items-center space-x-2">
                           <Checkbox
                             id={`subject-${subject}`}
@@ -450,7 +450,7 @@ export default function TeacherSurvey() {
                       value={formData.teachingYears}
                       onValueChange={(value) => setFormData(prev => ({ ...prev, teachingYears: value }))}
                     >
-                      {["0-5年", "6-10年", "11-20年", "20年以上"].map(years => (
+                      {["少於 1 年", "1-5 年", "6-10 年", "11-20 年", "20 年以上"].map(years => (
                         <div key={years} className="flex items-center space-x-2">
                           <RadioGroupItem value={years} id={`years-${years}`} />
                           <Label htmlFor={`years-${years}`} className="cursor-pointer">
@@ -538,8 +538,7 @@ export default function TeacherSurvey() {
                     </Label>
                     <div className="space-y-2">
                       {[
-                        "我了解基本的 AI 工具功能（如 ChatGPT、Gemini）",
-                        "我曾嘗試使用 AI 工具協助備課或行政工作",
+                        "我了解基本的 AI 工具功能（如 ChatGPT、Gemini、Grok）",
                         "我對 AI 在教育中的應用感到好奇",
                       ].map(item => (
                         <div key={item} className="flex items-start space-x-2">
@@ -562,9 +561,8 @@ export default function TeacherSurvey() {
                     </Label>
                     <div className="space-y-2">
                       {[
-                        "我定期使用 AI 工具輔助教學（每週至少 1 次）",
-                        "我能使用 Gen@eClass PIA 的功能（Gen Audio/Image/Worksheet 等）",
-                        "我曾使用 AI 工具創建教學素材",
+                        "我定期使用 AI 工具輔助教學",
+                        "我曾使用 AI 工具處理行政工作",
                       ].map(item => (
                         <div key={item} className="flex items-start space-x-2">
                           <Checkbox
@@ -610,9 +608,9 @@ export default function TeacherSurvey() {
                     </Label>
                     <div className="space-y-2">
                       {[
-                        "我曾設計創新的 AI 輔助教學方案",
-                        "我能使用進階工具（如 Kuse.ai、Pave Vibestudio）創建互動教材",
-                        "我願意分享我的 AI 教學設計給其他教師",
+                        "我能設計創新的 AI 輔助教學方案",
+                        "我能使用進階工具（例如 Kuse.ai、Estha.ai）設計活動讓學生進行 AI 體驗",
+                        "我願意跟其他老師分享我的 AI 實踐經驗",
                       ].map(item => (
                         <div key={item} className="flex items-start space-x-2">
                           <Checkbox
@@ -655,7 +653,7 @@ export default function TeacherSurvey() {
                 <div className="space-y-6">
                   <div>
                     <Label className="text-base font-semibold mb-3 block">
-                      您使用過 Gen@eClass PIA 嗎？
+                      曾否使用過學校提供的 AI 工具？
                     </Label>
                     <RadioGroup
                       value={formData.eclassPiaUsed}
@@ -676,26 +674,24 @@ export default function TeacherSurvey() {
                     <>
                       <div>
                         <Label className="text-base font-semibold mb-3 block">
-                          您使用過以下哪些功能？（可多選）
+                          使用過哪些工具？（可選多選）
                         </Label>
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                           {[
-                            "Gen Audio（生成音頻）",
-                            "Gen Image（生成圖像）",
-                            "Gen Worksheet（生成工作紙）",
-                            "Gen Media Summary（媒體摘要）",
-                            "Gen Interactive Material（互動教材）",
-                            "Gen Infographic（資訊圖表）",
-                            "Gen Video Subtitle（影片字幕）",
-                          ].map(feature => (
-                            <div key={feature} className="flex items-start space-x-2">
+                            "eClass PIA",
+                            "KUSE.ai",
+                            "Estha.ai",
+                            "Google Gemini",
+                            "其他",
+                          ].map(tool => (
+                            <div key={tool} className="flex items-start space-x-2">
                               <Checkbox
-                                id={`pia-${feature}`}
-                                checked={formData.eclassPiaFeatures.includes(feature)}
-                                onCheckedChange={() => handleCheckboxChange("eclassPiaFeatures", feature)}
+                                id={`school-tool-${tool}`}
+                                checked={formData.eclassPiaFeatures.includes(tool)}
+                                onCheckedChange={() => handleCheckboxChange("eclassPiaFeatures", tool)}
                               />
-                              <Label htmlFor={`pia-${feature}`} className="cursor-pointer leading-relaxed">
-                                {feature}
+                              <Label htmlFor={`school-tool-${tool}`} className="cursor-pointer leading-relaxed">
+                                {tool}
                               </Label>
                             </div>
                           ))}
@@ -704,13 +700,13 @@ export default function TeacherSurvey() {
 
                       <div>
                         <Label className="text-base font-semibold mb-3 block">
-                          使用頻率
+                          使用 Gen@eClass PIA 的頻率
                         </Label>
                         <RadioGroup
                           value={formData.eclassPiaFrequency}
                           onValueChange={(value) => setFormData(prev => ({ ...prev, eclassPiaFrequency: value }))}
                         >
-                          {["每天", "每週 2-3 次", "每週 1 次", "每月數次", "很少使用"].map(freq => (
+                          {["每天", "每週數次", "每月數次", "很少使用"].map(freq => (
                             <div key={freq} className="flex items-center space-x-2">
                               <RadioGroupItem value={freq} id={`freq-${freq}`} />
                               <Label htmlFor={`freq-${freq}`} className="cursor-pointer">{freq}</Label>
@@ -723,15 +719,15 @@ export default function TeacherSurvey() {
 
                   <div>
                     <Label className="text-base font-semibold mb-3 block">
-                      您使用過以下哪些其他工具？（可多選）
+                      使用過哪些其他 AI 工具（可多選）
                     </Label>
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                       {[
-                        "Gemini Enterprise（課堂協作）",
-                        "Kuse.ai（互動練習設計）",
-                        "Pave Vibestudio（影片創作）",
-                        "Estha.ai（個人 AI 助手）",
-                        "Exampedite（試題生成）",
+                        "ChatGPT",
+                        "Grok",
+                        "Manus",
+                        "Perplexity",
+                        "其他",
                       ].map(tool => (
                         <div key={tool} className="flex items-start space-x-2">
                           <Checkbox

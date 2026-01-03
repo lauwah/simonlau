@@ -1,4 +1,4 @@
-import { ExternalLink, Target, Users, Lightbulb, Network, TrendingUp, BookOpen, Globe, Shield } from "lucide-react";
+import { ExternalLink, Target, Users, Lightbulb, Network, TrendingUp, BookOpen, Globe, Shield, School, Wrench, GraduationCap, BarChart3 } from "lucide-react";
 
 export default function DigitalEducationPolicy() {
   const policyDirections = [
@@ -382,6 +382,142 @@ export default function DigitalEducationPolicy() {
               <div className="pt-2 text-xs text-muted-foreground">
                 *範疇9：認識應用新興和先進資訊科技時所衍生的道德議題
               </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Responsible AI Use - Google 5 Principles */}
+      <section className="py-20 bg-gradient-to-br from-slate-50 via-blue-50/30 to-purple-50/30">
+        <div className="container">
+          {/* Title */}
+          <div className="text-center mb-12">
+            <h2 className="text-3xl font-display font-bold mb-4">
+              負責任使用 AI 的<span className="text-primary">五大原則</span>
+            </h2>
+            <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
+              Based on Google for Education Guidelines
+            </p>
+          </div>
+
+          {/* 5 Principles Cards */}
+          <div className="grid sm:grid-cols-2 lg:grid-cols-5 gap-6 mb-16 max-w-7xl mx-auto">
+            {/* Principle 1 */}
+            <div className="bg-white border rounded-xl p-6 hover:shadow-lg transition-all hover:-translate-y-1">
+              <div className="text-4xl mb-4 text-center">🤖</div>
+              <h3 className="font-bold text-center mb-3 text-sm">AI 是技術<br/>不是人類</h3>
+              <p className="text-xs text-muted-foreground text-center leading-relaxed">
+                Remember AI is technology, not human
+              </p>
+            </div>
+
+            {/* Principle 2 */}
+            <div className="bg-white border rounded-xl p-6 hover:shadow-lg transition-all hover:-translate-y-1">
+              <div className="text-4xl mb-4 text-center">🔍</div>
+              <h3 className="font-bold text-center mb-3 text-sm">批判性評估<br/>AI 回應</h3>
+              <p className="text-xs text-muted-foreground text-center leading-relaxed">
+                Critically evaluate responses
+              </p>
+            </div>
+
+            {/* Principle 3 */}
+            <div className="bg-white border rounded-xl p-6 hover:shadow-lg transition-all hover:-translate-y-1">
+              <div className="text-4xl mb-4 text-center">🔎</div>
+              <h3 className="font-bold text-center mb-3 text-sm">深入調查<br/>可疑內容</h3>
+              <p className="text-xs text-muted-foreground text-center leading-relaxed">
+                If something feels off, investigate further
+              </p>
+            </div>
+
+            {/* Principle 4 */}
+            <div className="bg-white border rounded-xl p-6 hover:shadow-lg transition-all hover:-translate-y-1">
+              <div className="text-4xl mb-4 text-center">🔒</div>
+              <h3 className="font-bold text-center mb-3 text-sm">保護隱私<br/>資訊</h3>
+              <p className="text-xs text-muted-foreground text-center leading-relaxed">
+                Keep private information private
+              </p>
+            </div>
+
+            {/* Principle 5 */}
+            <div className="bg-white border rounded-xl p-6 hover:shadow-lg transition-all hover:-translate-y-1">
+              <div className="text-4xl mb-4 text-center">✨</div>
+              <h3 className="font-bold text-center mb-3 text-sm">增強才能<br/>非取代</h3>
+              <p className="text-xs text-muted-foreground text-center leading-relaxed">
+                Use AI to boost your talents, not replace them
+              </p>
+            </div>
+          </div>
+
+          {/* UCC Practice */}
+          <div className="bg-white rounded-2xl p-8 md:p-12 shadow-xl max-w-6xl mx-auto border">
+            <h3 className="text-2xl font-bold mb-6 flex items-center gap-3">
+              <School className="w-7 h-7 text-primary" />
+              UCC 如何培養負責任的 AI 使用者
+            </h3>
+            
+            <p className="text-muted-foreground mb-8 leading-relaxed">
+              在 UCC，我們將 Google 的五大原則融入日常教學實踐，通過系統性的方法培養師生的 AI 素養和倫理意識。
+            </p>
+
+            <div className="space-y-8">
+              {/* Tools */}
+              <div>
+                <div className="flex items-center gap-2 mb-4">
+                  <div className="p-2 rounded-lg bg-blue-500/10">
+                    <Wrench className="w-5 h-5 text-blue-600" />
+                  </div>
+                  <h4 className="font-bold text-lg">提供多元 AI 工具生態</h4>
+                </div>
+                <p className="text-sm text-muted-foreground mb-3 ml-11">
+                  學校為師生提供多款經篩選的 AI 工具：Gen@eClass PIA、KUSE.ai、Estha.ai、Google Gemini。教師在使用這些工具時，會引導學生批判性評估 AI 生成的內容，理解不同 AI 工具的優勢和限制，學習如何有效地與 AI 協作。
+                </p>
+              </div>
+
+              {/* Teachers */}
+              <div>
+                <div className="flex items-center gap-2 mb-4">
+                  <div className="p-2 rounded-lg bg-green-500/10">
+                    <GraduationCap className="w-5 h-5 text-green-600" />
+                  </div>
+                  <h4 className="font-bold text-lg">支持教師專業發展</h4>
+                </div>
+                <p className="text-sm text-muted-foreground mb-3 ml-11">
+                  定期舉辦 AI 工具培訓工作坊，建立 ECMD 教師成長追蹤系統，鼓勵教師分享 AI 教學實踐和經驗，提供持續的技術支援和教學指導。教師通過 AI-ECMD Journey（探索→應用→管理→創造）逐步提升 AI 教學能力，並在過程中學習如何教導學生負責任地使用 AI。
+                </p>
+              </div>
+
+              {/* Students */}
+              <div>
+                <div className="flex items-center gap-2 mb-4">
+                  <div className="p-2 rounded-lg bg-orange-500/10">
+                    <Users className="w-5 h-5 text-orange-600" />
+                  </div>
+                  <h4 className="font-bold text-lg">培養學生批判性思維</h4>
+                </div>
+                <p className="text-sm text-muted-foreground mb-3 ml-11">
+                  在課堂教學中，教師會引導學生理解「AI 是技術工具，不是人類」，訓練學生檢查 AI 輸出的準確性和適切性，教導學生保護個人隱私和數據安全，強調 AI 應用於增強學習而非取代思考，培養學生對 AI 倫理問題的敏感度。
+                </p>
+              </div>
+
+              {/* Evaluation */}
+              <div>
+                <div className="flex items-center gap-2 mb-4">
+                  <div className="p-2 rounded-lg bg-purple-500/10">
+                    <BarChart3 className="w-5 h-5 text-purple-600" />
+                  </div>
+                  <h4 className="font-bold text-lg">持續評估與優化</h4>
+                </div>
+                <p className="text-sm text-muted-foreground mb-3 ml-11">
+                  定期收集教師反饋，了解 AI 工具使用情況和需求。通過問卷追蹤教師 AI 素養發展軌跡，根據實踐經驗調整培訓內容和支援策略，建立教師 AI 教學案例庫，促進經驗分享。
+                </p>
+              </div>
+            </div>
+
+            <div className="mt-8 p-6 rounded-xl bg-gradient-to-r from-blue-50 to-purple-50 border border-primary/20">
+              <p className="text-sm text-muted-foreground leading-relaxed">
+                <Lightbulb className="w-5 h-5 text-primary inline mr-2" />
+                <strong className="text-foreground">我們深信</strong>，負責任地使用 AI 不僅是技能，更是一種態度和習慣。UCC 致力於在這個快速發展的 AI 時代，培養具備批判性思維和倫理意識的新一代學習者。
+              </p>
             </div>
           </div>
         </div>

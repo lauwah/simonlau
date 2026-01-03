@@ -1,6 +1,8 @@
 import { motion } from "framer-motion";
-import { MessageCircle, Settings, PenTool, Palette, Calendar } from "lucide-react";
+import { MessageCircle, Settings, PenTool, Palette, Calendar, GraduationCap } from "lucide-react";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { Card } from "@/components/ui/card";
 
 // Gantt Chart Data
 const timelineData = [
@@ -256,6 +258,150 @@ export default function GrowthJourney() {
               </div>
             </div>
           </div>
+        </div>
+
+        {/* AILit Framework 22 Competences */}
+        <div className="mb-16">
+          <div className="text-center mb-12">
+            <div className="inline-flex items-center gap-3 mb-4">
+              <GraduationCap className="w-8 h-8 text-primary" />
+              <h2 className="text-4xl font-display font-bold bg-gradient-to-r from-white to-white/80 bg-clip-text text-transparent">
+                AILit Framework
+              </h2>
+            </div>
+            <p className="text-lg text-muted-foreground max-w-3xl mx-auto">
+              基於國際 AI 素養標準，將 ECMD 四階段細分為 <span className="text-primary font-semibold">22 項具體能力指標</span>
+            </p>
+            <div className="flex items-center justify-center gap-4 mt-6 text-sm">
+              <div className="flex items-center gap-2">
+                <div className="w-3 h-3 rounded-full bg-yellow-400" />
+                <span className="text-muted-foreground">Engage: 7 項</span>
+              </div>
+              <div className="flex items-center gap-2">
+                <div className="w-3 h-3 rounded-full bg-pink-400" />
+                <span className="text-muted-foreground">Create: 5 項</span>
+              </div>
+              <div className="flex items-center gap-2">
+                <div className="w-3 h-3 rounded-full bg-cyan-400" />
+                <span className="text-muted-foreground">Manage: 5 項</span>
+              </div>
+              <div className="flex items-center gap-2">
+                <div className="w-3 h-3 rounded-full bg-purple-400" />
+                <span className="text-muted-foreground">Design: 5 項</span>
+              </div>
+            </div>
+          </div>
+
+          <Tabs defaultValue="engage" className="w-full">
+            <TabsList className="grid w-full grid-cols-4 mb-8 bg-muted/50">
+              <TabsTrigger value="engage" className="data-[state=active]:bg-yellow-400/20 data-[state=active]:text-yellow-400">
+                <MessageCircle className="w-4 h-4 mr-2" />
+                Engage
+              </TabsTrigger>
+              <TabsTrigger value="create" className="data-[state=active]:bg-pink-400/20 data-[state=active]:text-pink-400">
+                <PenTool className="w-4 h-4 mr-2" />
+                Create
+              </TabsTrigger>
+              <TabsTrigger value="manage" className="data-[state=active]:bg-cyan-400/20 data-[state=active]:text-cyan-400">
+                <Settings className="w-4 h-4 mr-2" />
+                Manage
+              </TabsTrigger>
+              <TabsTrigger value="design" className="data-[state=active]:bg-purple-400/20 data-[state=active]:text-purple-400">
+                <Palette className="w-4 h-4 mr-2" />
+                Design
+              </TabsTrigger>
+            </TabsList>
+
+            <TabsContent value="engage" className="space-y-4">
+              <Card className="p-6 bg-muted/30 border-yellow-400/20">
+                <h3 className="text-2xl font-bold text-yellow-400 mb-4">Engaging with AI (7 項能力)</h3>
+                <div className="space-y-4">
+                  {[
+                    "Recognize AI's role and influence in different contexts.",
+                    "Evaluate whether AI outputs should be accepted, revised, or rejected.",
+                    "Examine how predictive AI systems provide recommendations that can inform and limit perspectives.",
+                    "Explain how AI could be used to amplify societal biases.",
+                    "Describe how AI systems consume energy and natural resources.",
+                    "Analyze how well the use of an AI system aligns with ethical principles and human values.",
+                    "Connect AI's social and ethical impacts to its technical capabilities and limitations."
+                  ].map((competence, index) => (
+                    <div key={index} className="flex gap-4 p-4 rounded-lg bg-background/50 border border-yellow-400/10 hover:border-yellow-400/30 transition-colors">
+                      <div className="flex-shrink-0 w-8 h-8 rounded-full bg-yellow-400/20 text-yellow-400 flex items-center justify-center font-bold text-sm">
+                        {index + 1}
+                      </div>
+                      <p className="text-muted-foreground leading-relaxed">{competence}</p>
+                    </div>
+                  ))}
+                </div>
+              </Card>
+            </TabsContent>
+
+            <TabsContent value="create" className="space-y-4">
+              <Card className="p-6 bg-muted/30 border-pink-400/20">
+                <h3 className="text-2xl font-bold text-pink-400 mb-4">Creating with AI (5 項能力)</h3>
+                <div className="space-y-4">
+                  {[
+                    "Use AI systems to explore new perspectives and approaches that build upon original ideas.",
+                    "Visualize, prototype, and combine ideas using different types of AI systems.",
+                    "Collaborate with generative AI systems to elicit feedback, refine results, and reflect on thought processes.",
+                    "Analyze how AI can safeguard or violate content authenticity and intellectual property.",
+                    "Explain how AI systems perform tasks using precise language that avoids anthropomorphism."
+                  ].map((competence, index) => (
+                    <div key={index} className="flex gap-4 p-4 rounded-lg bg-background/50 border border-pink-400/10 hover:border-pink-400/30 transition-colors">
+                      <div className="flex-shrink-0 w-8 h-8 rounded-full bg-pink-400/20 text-pink-400 flex items-center justify-center font-bold text-sm">
+                        {index + 1}
+                      </div>
+                      <p className="text-muted-foreground leading-relaxed">{competence}</p>
+                    </div>
+                  ))}
+                </div>
+              </Card>
+            </TabsContent>
+
+            <TabsContent value="manage" className="space-y-4">
+              <Card className="p-6 bg-muted/30 border-cyan-400/20">
+                <h3 className="text-2xl font-bold text-cyan-400 mb-4">Managing AI (5 項能力)</h3>
+                <div className="space-y-4">
+                  {[
+                    "Decide whether to use AI systems based on the nature of the task.",
+                    "Decompose a problem based on the capabilities and limitations of both AI systems and humans.",
+                    "Direct generative AI systems by providing specific instructions, appropriate context, and evaluation criteria.",
+                    "Delegate tasks to AI systems to appropriately automate or augment human workflows.",
+                    "Develop and communicate guidelines for using AI systems that align with human values, promote fairness, and prioritize transparency."
+                  ].map((competence, index) => (
+                    <div key={index} className="flex gap-4 p-4 rounded-lg bg-background/50 border border-cyan-400/10 hover:border-cyan-400/30 transition-colors">
+                      <div className="flex-shrink-0 w-8 h-8 rounded-full bg-cyan-400/20 text-cyan-400 flex items-center justify-center font-bold text-sm">
+                        {index + 1}
+                      </div>
+                      <p className="text-muted-foreground leading-relaxed">{competence}</p>
+                    </div>
+                  ))}
+                </div>
+              </Card>
+            </TabsContent>
+
+            <TabsContent value="design" className="space-y-4">
+              <Card className="p-6 bg-muted/30 border-purple-400/20">
+                <h3 className="text-2xl font-bold text-purple-400 mb-4">Designing AI (5 項能力)</h3>
+                <div className="space-y-4">
+                  {[
+                    "Describe how AI systems can be designed to support a solution to a community problem.",
+                    "Compare the capabilities and limitations of AI systems that follow algorithms created by humans with those that make predictions based on data.",
+                    "Collect and curate data that could be used to train an AI model by considering relevance, representation, and potential impact.",
+                    "Evaluate AI systems using defined criteria, expected outcomes, and user feedback.",
+                    "Describe an AI model's purpose, intended users, and its limitations."
+                  ].map((competence, index) => (
+                    <div key={index} className="flex gap-4 p-4 rounded-lg bg-background/50 border border-purple-400/10 hover:border-purple-400/30 transition-colors">
+                      <div className="flex-shrink-0 w-8 h-8 rounded-full bg-purple-400/20 text-purple-400 flex items-center justify-center font-bold text-sm">
+                        {index + 1}
+                      </div>
+                      <p className="text-muted-foreground leading-relaxed">{competence}</p>
+                    </div>
+                  ))}
+                </div>
+              </Card>
+            </TabsContent>
+          </Tabs>
         </div>
 
         {/* ECMD 2x2 Grid Layout */}

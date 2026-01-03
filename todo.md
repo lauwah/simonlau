@@ -96,3 +96,10 @@
 - [x] 實現自動儲存提示（定期顯示「已自動儲存」）
 - [x] 建立問卷完成頁面（感謝訊息 + ECMD 徽章）
 - [x] 測試所有優化功能
+
+## AILit Framework 22 Competences 展示
+- [x] 在 ECMD Journey 頁面創建獨立的 22 項能力框架區塊
+- [x] 使用標籤頁切換 E/C/M/D 四階段
+- [x] 在 About 頁面添加能力框架摘要卡片（7-5-5-5 分佈）
+- [x] 添加連結從 About 跳轉到 ECMD Journey
+- [x] 測試所有功能

@@ -1,7 +1,8 @@
 import { motion } from "framer-motion";
 import { Link } from "wouter";
-import { MessageCircle, PenTool, Settings, Palette, ArrowRight, Cpu, Database, Smartphone } from "lucide-react";
+import { MessageCircle, PenTool, Settings, Palette, ArrowRight, Cpu, Database, Smartphone, GraduationCap } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { Card } from "@/components/ui/card";
 
 // AI-ECMD Journey Steps
 const ecmdJourney = [
@@ -291,6 +292,99 @@ export default function About() {
                 </div>
               </div>
             </motion.div>
+          </div>
+
+          {/* AILit Framework Summary */}
+          <div className="space-y-8">
+            <div className="text-center">
+              <span className="inline-block px-4 py-1.5 rounded-full border border-primary/30 bg-primary/10 text-primary text-sm font-medium mb-4">
+                International Standard
+              </span>
+              <h2 className="text-3xl md:text-4xl font-display font-bold mb-4">
+                AILit Framework
+              </h2>
+              <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
+                基於國際 AI 素養標準，將 ECMD 四階段細分為 22 項具體能力指標
+              </p>
+            </div>
+
+            <Card className="p-8 md:p-12 bg-muted/30 border-primary/20">
+              <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
+                <div className="text-center space-y-3">
+                  <div className="w-20 h-20 mx-auto rounded-2xl bg-yellow-400/20 border-2 border-yellow-400/30 flex items-center justify-center">
+                    <div>
+                      <div className="text-4xl font-display font-bold text-yellow-400">7</div>
+                      <div className="text-xs text-yellow-400/70">項能力</div>
+                    </div>
+                  </div>
+                  <div>
+                    <div className="flex items-center justify-center gap-2 mb-1">
+                      <MessageCircle className="w-4 h-4 text-yellow-400" />
+                      <h3 className="font-bold text-yellow-400">Engage</h3>
+                    </div>
+                    <p className="text-xs text-muted-foreground">探索 AI 的角色、影響與倒理考量</p>
+                  </div>
+                </div>
+
+                <div className="text-center space-y-3">
+                  <div className="w-20 h-20 mx-auto rounded-2xl bg-pink-400/20 border-2 border-pink-400/30 flex items-center justify-center">
+                    <div>
+                      <div className="text-4xl font-display font-bold text-pink-400">5</div>
+                      <div className="text-xs text-pink-400/70">項能力</div>
+                    </div>
+                  </div>
+                  <div>
+                    <div className="flex items-center justify-center gap-2 mb-1">
+                      <PenTool className="w-4 h-4 text-pink-400" />
+                      <h3 className="font-bold text-pink-400">Create</h3>
+                    </div>
+                    <p className="text-xs text-muted-foreground">使用 AI 探索、原型與協作創造</p>
+                  </div>
+                </div>
+
+                <div className="text-center space-y-3">
+                  <div className="w-20 h-20 mx-auto rounded-2xl bg-cyan-400/20 border-2 border-cyan-400/30 flex items-center justify-center">
+                    <div>
+                      <div className="text-4xl font-display font-bold text-cyan-400">5</div>
+                      <div className="text-xs text-cyan-400/70">項能力</div>
+                    </div>
+                  </div>
+                  <div>
+                    <div className="flex items-center justify-center gap-2 mb-1">
+                      <Settings className="w-4 h-4 text-cyan-400" />
+                      <h3 className="font-bold text-cyan-400">Manage</h3>
+                    </div>
+                    <p className="text-xs text-muted-foreground">決策、分解、指導與委派 AI 任務</p>
+                  </div>
+                </div>
+
+                <div className="text-center space-y-3">
+                  <div className="w-20 h-20 mx-auto rounded-2xl bg-purple-400/20 border-2 border-purple-400/30 flex items-center justify-center">
+                    <div>
+                      <div className="text-4xl font-display font-bold text-purple-400">5</div>
+                      <div className="text-xs text-purple-400/70">項能力</div>
+                    </div>
+                  </div>
+                  <div>
+                    <div className="flex items-center justify-center gap-2 mb-1">
+                      <Palette className="w-4 h-4 text-purple-400" />
+                      <h3 className="font-bold text-purple-400">Design</h3>
+                    </div>
+                    <p className="text-xs text-muted-foreground">設計、比較、評估 AI 系統</p>
+                  </div>
+                </div>
+              </div>
+
+              <div className="mt-8 text-center">
+                <Link href="/growth-journey">
+                  <Button size="lg" variant="outline" className="gap-2 border-primary/30 hover:bg-primary/10">
+                    <GraduationCap className="w-5 h-5" />
+                    查看完整能力框架
+                    <ArrowRight className="w-4 h-4" />
+                  </Button>
+                </Link>
+              </div>
+            </Card>
           </div>
 
           {/* Resources Section */}

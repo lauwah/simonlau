@@ -66,6 +66,42 @@ export default function Home() {
         </div>
       </section>
 
+      {/* Digital Education Policy Quick Link */}
+      <section className="py-16 bg-gradient-to-r from-blue-900/30 via-purple-900/30 to-blue-900/30 border-y border-white/10">
+        <div className="container">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6 }}
+            className="max-w-4xl mx-auto"
+          >
+            <Link href="/digital-education-policy">
+              <div className="glass-card p-8 md:p-12 rounded-2xl border border-primary/30 hover:border-primary/60 transition-all hover:shadow-[0_0_30px_rgba(6,182,212,0.3)] group cursor-pointer">
+                <div className="flex flex-col md:flex-row items-center gap-6">
+                  <div className="flex-shrink-0 p-4 rounded-xl bg-primary/10 group-hover:bg-primary/20 transition-colors">
+                    <svg className="w-12 h-12 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                    </svg>
+                  </div>
+                  <div className="flex-1 text-center md:text-left">
+                    <h3 className="text-2xl font-bold mb-2 text-white group-hover:text-primary transition-colors">
+                      香港數字教育政策
+                    </h3>
+                    <p className="text-muted-foreground leading-relaxed">
+                      了解教育局四大重點方向、AI 素養學習架構和負責任使用 AI 的五大原則
+                    </p>
+                  </div>
+                  <div className="flex-shrink-0">
+                    <ArrowRight className="w-6 h-6 text-primary group-hover:translate-x-2 transition-transform" />
+                  </div>
+                </div>
+              </div>
+            </Link>
+          </motion.div>
+        </div>
+      </section>
+
       {/* Core Philosophy Section */}
       <section className="py-24 relative bg-black/20">
         <div className="container">

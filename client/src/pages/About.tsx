@@ -387,23 +387,6 @@ export default function About() {
             </Card>
           </div>
 
-          {/* Resources Section */}
-          <div className="mt-16 pt-8 border-t border-white/10">
-            <h2 className="text-2xl font-display font-bold mb-6 text-center">
-              <span className="text-primary">Resources</span>
-            </h2>
-            <div className="flex flex-wrap justify-center gap-4">
-              <a 
-                href="https://rootedgame-8eyfhlak.manus.space/" 
-                target="_blank" 
-                rel="noopener noreferrer"
-                className="px-6 py-3 rounded-xl bg-gradient-to-r from-cyan-500/20 to-blue-500/20 border border-cyan-500/30 hover:border-cyan-500/50 transition-all hover:scale-105"
-              >
-                <span className="text-cyan-400 font-medium">AI Vocab Platform</span>
-              </a>
-            </div>
-          </div>
-
           {/* Footer */}
           <div className="text-center pt-8">
             <p className="text-sm text-muted-foreground">

@@ -179,3 +179,108 @@ export const surveyQuestions = mysqlTable("survey_questions", {
 
 export type SurveyQuestion = typeof surveyQuestions.$inferSelect;
 export type InsertSurveyQuestion = typeof surveyQuestions.$inferInsert;
+/**
+ * ========================================
+ * ECMD Journey Recording System Tables
+ * ========================================
+ */
+
+/**
+ * ECMD Journey Records
+ * Stores user's learning experiences in the ECMD framework
+ */
+export const ecmdJourneyRecords = mysqlTable("ecmd_journey_records", {
+  id: int("id").autoincrement().primaryKey(),
+  userId: int("userId").notNull(), // reference to users table
+  
+  // ECMD position
+  stage: mysqlEnum("stage", ["engage", "create", "manage", "design"]).notNull(),
+  level: mysqlEnum("level", ["basic", "proficient", "advanced"]).notNull(),
+  
+  // Record content
+  title: varchar("title", { length: 200 }).notNull(),
+  aiTools: text("aiTools").notNull(), // AI tools used (comma-separated or JSON)
+  scenario: varchar("scenario", { length: 100 }).notNull(), // teaching_design, classroom, assessment, admin, personal_learning, research, other
+  description: text("description").notNull(), // what was done
+  prompt: text("prompt"), // key prompt used (optional)
+  
+  // Reflection
+  reflection: text("reflection").notNull(), // learning insights (min 30 chars)
+  challenges: text("challenges"), // challenges encountered (optional)
+  solutions: text("solutions"), // how challenges were solved (optional)
+  improvements: text("improvements"), // what to improve next time (optional)
+  
+  // Attachments
+  attachments: text("attachments"), // JSON array of file URLs
+  
+  // Privacy and engagement
+  visibility: mysqlEnum("visibility", ["private", "school", "public"]).default("private").notNull(),
+  likesCount: int("likesCount").default(0).notNull(),
+  commentsCount: int("commentsCount").default(0).notNull(),
+  
+  // Timestamps
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+  updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
+});
+
+export type ECMDJourneyRecord = typeof ecmdJourneyRecords.$inferSelect;
+export type InsertECMDJourneyRecord = typeof ecmdJourneyRecords.$inferInsert;
+
+/**
+ * ECMD Journey Likes
+ * Tracks which users liked which records
+ */
+export const ecmdJourneyLikes = mysqlTable("ecmd_journey_likes", {
+  id: int("id").autoincrement().primaryKey(),
+  recordId: int("recordId").notNull(),
+  userId: int("userId").notNull(),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+});
+
+export type ECMDJourneyLike = typeof ecmdJourneyLikes.$inferSelect;
+export type InsertECMDJourneyLike = typeof ecmdJourneyLikes.$inferInsert;
+
+/**
+ * ECMD Journey Comments
+ * Stores comments on records
+ */
+export const ecmdJourneyComments = mysqlTable("ecmd_journey_comments", {
+  id: int("id").autoincrement().primaryKey(),
+  recordId: int("recordId").notNull(),
+  userId: int("userId").notNull(),
+  content: text("content").notNull(),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+  updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
+});
+
+export type ECMDJourneyComment = typeof ecmdJourneyComments.$inferSelect;
+export type InsertECMDJourneyComment = typeof ecmdJourneyComments.$inferInsert;
+
+/**
+ * User ECMD Profile Extension
+ * Extends user table with ECMD-specific data
+ */
+export const userEcmdProfiles = mysqlTable("user_ecmd_profiles", {
+  id: int("id").autoincrement().primaryKey(),
+  userId: int("userId").notNull().unique(),
+  
+  // User info
+  department: varchar("department", { length: 100 }), // subject/grade
+  userType: mysqlEnum("userType", ["teacher", "student"]).default("teacher").notNull(),
+  
+  // Progress tracking
+  level: int("level").default(1).notNull(), // current level (1-7)
+  experience: int("experience").default(0).notNull(), // total experience points
+  
+  // Statistics
+  totalRecords: int("totalRecords").default(0).notNull(),
+  completedCells: int("completedCells").default(0).notNull(), // cells with 2+ records
+  inProgressCells: int("inProgressCells").default(0).notNull(), // cells with 1 record
+  
+  // Timestamps
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+  updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
+});
+
+export type UserECMDProfile = typeof userEcmdProfiles.$inferSelect;
+export type InsertUserECMDProfile = typeof userEcmdProfiles.$inferInsert;

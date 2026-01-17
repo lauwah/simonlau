@@ -13,7 +13,7 @@ export default function Navbar() {
     { name: "Blueprint", path: "/blueprint" },
     { name: "ECMD Journey", path: "/growth-journey" },
     { name: "About", path: "/about" },
-    { name: "教師 AI 問卷", path: "/teacher-survey" },
+    // { name: "教師 AI 問卷", path: "/teacher-survey" }, // Temporarily hidden
   ];
 
   const handleNavClick = () => {

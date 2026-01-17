@@ -13,6 +13,7 @@ import FundingPrograms from "./pages/FundingPrograms";
 import DigitalEducationPolicy from "./pages/DigitalEducationPolicy";
 import TeacherSurvey from "./pages/TeacherSurvey";
 import SurveyAdmin from "./pages/SurveyAdmin";
+import MyECMDJourney from "./pages/MyECMDJourney";
 import { useEffect } from "react";
 function Router() {
   const [location] = useLocation();
@@ -44,6 +45,9 @@ function Router() {
       case "/survey-admin":
         document.title = "Survey Admin | " + baseTitle;
         break;
+      case "/my-ecmd-journey":
+        document.title = "My ECMD Journey | " + baseTitle;
+        break;
       default:
         document.title = baseTitle;
     }
@@ -60,6 +64,7 @@ function Router() {
         <Route path="/digital-education-policy" component={DigitalEducationPolicy} />
         <Route path="/teacher-survey" component={TeacherSurvey} />
         <Route path="/survey-admin" component={SurveyAdmin} />
+        <Route path="/my-ecmd-journey" component={MyECMDJourney} />
         <Route component={NotFound} />
       </Switch>
     </Layout>

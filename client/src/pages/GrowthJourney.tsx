@@ -1,5 +1,9 @@
 import { motion } from "framer-motion";
-import { MessageCircle, Settings, PenTool, Palette, Calendar, GraduationCap } from "lucide-react";
+import { MessageCircle, Settings, PenTool, Palette, Calendar, GraduationCap, ArrowRight } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Link } from "wouter";
+import { useAuth } from "@/_core/hooks/useAuth";
+import { getLoginUrl } from "@/const";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Card } from "@/components/ui/card";
@@ -115,6 +119,8 @@ const journeySteps = [
 ];
 
 export default function GrowthJourney() {
+  const { isAuthenticated, loading } = useAuth();
+
   return (
     <div className="min-h-screen pt-20 pb-20">
       <div className="container">
@@ -402,6 +408,35 @@ export default function GrowthJourney() {
               </Card>
             </TabsContent>
           </Tabs>
+        </div>
+
+        {/* Call to Action - My ECMD Growth Journey */}
+        <div className="mb-16 text-center">
+          <div className="glass-card p-12 rounded-3xl border-2 border-primary/30 bg-gradient-to-br from-primary/5 to-transparent">
+            <h2 className="text-4xl font-display font-bold mb-4 bg-gradient-to-r from-white via-primary to-white bg-clip-text text-transparent">
+              開始記錄您的 AI 成長旅程
+            </h2>
+            <p className="text-lg text-muted-foreground max-w-2xl mx-auto mb-8">
+              使用 ECMD 框架記錄您的 AI 學習經驗，追蹤成長進度，與社群分享心得，獲得徽章和認證。
+            </p>
+            {loading ? (
+              <Button size="lg" disabled className="text-lg px-8 py-6">
+                載入中...
+              </Button>
+            ) : isAuthenticated ? (
+              <Link href="/my-ecmd-journey">
+                <Button size="lg" className="text-lg px-8 py-6 bg-primary hover:bg-primary/90 shadow-[0_0_30px_rgba(6,182,212,0.4)]">
+                  進入我的 ECMD 旅程 <ArrowRight className="ml-2 h-5 w-5" />
+                </Button>
+              </Link>
+            ) : (
+              <a href={getLoginUrl()}>
+                <Button size="lg" className="text-lg px-8 py-6 bg-primary hover:bg-primary/90 shadow-[0_0_30px_rgba(6,182,212,0.4)]">
+                  登入開始記錄 <ArrowRight className="ml-2 h-5 w-5" />
+                </Button>
+              </a>
+            )}
+          </div>
         </div>
 
         {/* ECMD 2x2 Grid Layout */}

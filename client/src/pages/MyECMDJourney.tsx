@@ -3,6 +3,7 @@ import { getLoginUrl } from "@/const";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Loader2, Plus, BookOpen, Award, TrendingUp } from "lucide-react";
+import ECMDMatrix from "@/components/ECMDMatrix";
 import { trpc } from "@/lib/trpc";
 import { useEffect } from "react";
 import { useLocation } from "wouter";
@@ -145,152 +146,17 @@ export default function MyECMDJourney() {
 
         {/* ECMD Matrix */}
         <div className="mb-12">
-          <h2 className="text-3xl font-display font-bold mb-6">ECMD 能力地圖</h2>
+          <h2 className="text-3xl font-display font-bold mb-6">ECMD 能力地图</h2>
           <Card className="p-8 bg-muted/30">
-            {/* Matrix Image with Overlay */}
-            <div className="relative">
-              <img 
-                src="/images/ecmd-matrix.jpg" 
-                alt="ECMD Matrix" 
-                className="w-full rounded-lg"
-              />
-              
-              {/* Interactive Overlay Grid */}
-              <div className="absolute inset-0 grid grid-cols-3 grid-rows-4 gap-1 p-4">
-                {/* Row 1: 問 (Engage) */}
-                {["basic", "proficient", "advanced"].map((level) => {
-                  const key = `engage-${level}`;
-                  const count = progress[key] || 0;
-                  const status = count >= 2 ? "completed" : count === 1 ? "in-progress" : "empty";
-                  
-                  return (
-                    <div
-                      key={key}
-                      className={`
-                        rounded-lg border-2 transition-all cursor-pointer
-                        hover:bg-white/10 flex items-center justify-center
-                        ${status === "completed" ? "border-green-500 bg-green-500/20" : ""}
-                        ${status === "in-progress" ? "border-yellow-500 bg-yellow-500/20" : ""}
-                        ${status === "empty" ? "border-transparent hover:border-white/30" : ""}
-                      `}
-                      onClick={() => {
-                        // TODO: Navigate to cell records
-                        alert(`查看 Engage - ${level} 的記錄`);
-                      }}
-                    >
-                      {count > 0 && (
-                        <span className="text-2xl font-bold text-white">
-                          {count}
-                        </span>
-                      )}
-                    </div>
-                  );
-                })}
-
-                {/* Row 2: 用 (Create) */}
-                {["basic", "proficient", "advanced"].map((level) => {
-                  const key = `create-${level}`;
-                  const count = progress[key] || 0;
-                  const status = count >= 2 ? "completed" : count === 1 ? "in-progress" : "empty";
-                  
-                  return (
-                    <div
-                      key={key}
-                      className={`
-                        rounded-lg border-2 transition-all cursor-pointer
-                        hover:bg-white/10 flex items-center justify-center
-                        ${status === "completed" ? "border-green-500 bg-green-500/20" : ""}
-                        ${status === "in-progress" ? "border-yellow-500 bg-yellow-500/20" : ""}
-                        ${status === "empty" ? "border-transparent hover:border-white/30" : ""}
-                      `}
-                      onClick={() => {
-                        alert(`查看 Create - ${level} 的記錄`);
-                      }}
-                    >
-                      {count > 0 && (
-                        <span className="text-2xl font-bold text-white">
-                          {count}
-                        </span>
-                      )}
-                    </div>
-                  );
-                })}
-
-                {/* Row 3: 管 (Manage) */}
-                {["basic", "proficient", "advanced"].map((level) => {
-                  const key = `manage-${level}`;
-                  const count = progress[key] || 0;
-                  const status = count >= 2 ? "completed" : count === 1 ? "in-progress" : "empty";
-                  
-                  return (
-                    <div
-                      key={key}
-                      className={`
-                        rounded-lg border-2 transition-all cursor-pointer
-                        hover:bg-white/10 flex items-center justify-center
-                        ${status === "completed" ? "border-green-500 bg-green-500/20" : ""}
-                        ${status === "in-progress" ? "border-yellow-500 bg-yellow-500/20" : ""}
-                        ${status === "empty" ? "border-transparent hover:border-white/30" : ""}
-                      `}
-                      onClick={() => {
-                        alert(`查看 Manage - ${level} 的記錄`);
-                      }}
-                    >
-                      {count > 0 && (
-                        <span className="text-2xl font-bold text-white">
-                          {count}
-                        </span>
-                      )}
-                    </div>
-                  );
-                })}
-
-                {/* Row 4: 造 (Design) */}
-                {["basic", "proficient", "advanced"].map((level) => {
-                  const key = `design-${level}`;
-                  const count = progress[key] || 0;
-                  const status = count >= 2 ? "completed" : count === 1 ? "in-progress" : "empty";
-                  
-                  return (
-                    <div
-                      key={key}
-                      className={`
-                        rounded-lg border-2 transition-all cursor-pointer
-                        hover:bg-white/10 flex items-center justify-center
-                        ${status === "completed" ? "border-green-500 bg-green-500/20" : ""}
-                        ${status === "in-progress" ? "border-yellow-500 bg-yellow-500/20" : ""}
-                        ${status === "empty" ? "border-transparent hover:border-white/30" : ""}
-                      `}
-                      onClick={() => {
-                        alert(`查看 Design - ${level} 的記錄`);
-                      }}
-                    >
-                      {count > 0 && (
-                        <span className="text-2xl font-bold text-white">
-                          {count}
-                        </span>
-                      )}
-                    </div>
-                  );
-                })}
-              </div>
-            </div>
-
-            {/* Legend */}
-            <div className="flex gap-6 mt-6 text-sm text-muted-foreground justify-center">
-              <div className="flex items-center gap-2">
-                <div className="w-4 h-4 rounded border-2 border-green-500 bg-green-500/20" />
-                已完成 (2+ 記錄)
-              </div>
-              <div className="flex items-center gap-2">
-                <div className="w-4 h-4 rounded border-2 border-yellow-500 bg-yellow-500/20" />
-                進行中 (1 記錄)
-              </div>
-              <div className="flex items-center gap-2">
-                <div className="w-4 h-4 rounded border-2 border-white/30" />
-                未開始
-              </div>
-            </div>
+            <ECMDMatrix 
+              progress={progress}
+              onCellClick={(stage, level) => {
+                // TODO: Navigate to cell records
+                alert(`查看 ${stage} - ${level} 的记录`);
+              }}
+              interactive={true}
+              showLabels={true}
+            />
           </Card>
         </div>
 
